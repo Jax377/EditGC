@@ -1,7 +1,7 @@
 """Compare the evaluation and floor readers with archived outputs on synthetic data.
 
-For complete scores, fields shared with the earlier schema must be byte-identical.
-The new fields must report zero missing values."""
+For complete scores, compare the shared fields exactly except for rounding in the
+least-squares fit. The new fields must report zero missing values."""
 
 from __future__ import annotations
 
@@ -18,6 +18,12 @@ from gconbench.scorer import evaluation as ev
 from gconbench.scorer import floors as fl
 
 FIXTURE = Path(__file__).parent / "fixtures" / "scorer_readers_golden"
+FIT_TERMS = {"slope", "intercept"}
+
+
+def _same_fit(a: float, b: float) -> bool:
+    # The least-squares solver rounds slightly differently across CPU architectures.
+    return math.isclose(a, b, rel_tol=0, abs_tol=1e-13)
 
 
 def _population():
@@ -66,7 +72,7 @@ def _operating_line(line: str) -> bool:
 
 
 def _same_old_cells(before: str, after: str, skip=None) -> tuple[int, list[dict]]:
-    """Every cell of the old file equals the cell of the new file, as text, and the old
+    """Compare every old cell, allowing roundoff only in fitted coefficients. The old
     columns keep their position. Rows for which ``skip`` holds are left out (their place and
     their names are still compared). Returns the number of compared cells and the new rows."""
     old_head, old = _cells(before)
@@ -79,7 +85,10 @@ def _same_old_cells(before: str, after: str, skip=None) -> tuple[int, list[dict]
             assert [w[k] for k in old_head[:4]] == [o[k] for k in old_head[:4]], (i, o, w)
             continue
         for k in old_head:
-            assert w[k] == o[k], (i, k, o[k], w[k])
+            if w[k] != o[k] and o["stat"] in FIT_TERMS and k in {"value", "lo", "hi"}:
+                assert _same_fit(float(w[k]), float(o[k])), (i, k, o[k], w[k])
+            else:
+                assert w[k] == o[k], (i, k, o[k], w[k])
             n += 1
     return n, new
 
@@ -148,7 +157,10 @@ def _same_numbers(before: dict, after: dict) -> int:
             n += _same_numbers(b, a)
             continue
         assert type(a) is type(b), (k, a, b)
-        assert a == b or (isinstance(b, float) and math.isnan(a) and math.isnan(b)), (k, a, b)
+        if k in FIT_TERMS:
+            assert _same_fit(a, b), (k, a, b)
+        else:
+            assert a == b or (isinstance(b, float) and math.isnan(a) and math.isnan(b)), (k, a, b)
         n += 1
     return n
 

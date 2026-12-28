@@ -1225,6 +1225,19 @@ def _digest(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:16]
 
 
+def _check_synthetic_report(report, expected_digest, expected_terms):
+    """Compare fitted terms numerically and keep the original digest for all other fields."""
+    model = report["block_c"]["model"]
+    actual = model["terms"]
+    assert actual.keys() == expected_terms.keys()
+    for term, reference in expected_terms.items():
+        # The IRLS solve uses different accumulation orders on AVX2 and AVX-512.
+        assert actual[term] == pytest.approx(reference, rel=0, abs=1e-12)
+    reference_model = {**model, "terms": expected_terms}
+    block = {**report["block_c"], "model": reference_model}
+    assert _digest({**report, "block_c": block}) == expected_digest
+
+
 def _production_args(d):
     """The production path on synthetic input: key file, response files, tiny score table."""
     (d / "key_v5.json").write_text(json.dumps(KEY))
@@ -1256,7 +1269,27 @@ def test_the_registered_analysis_gives_the_numbers_it_gave_before_the_safe_defau
     assert "at or below 480" in a["splits"].pop("display_px_480")
     assert _digest(a["thresholds"]) == "6fd1a9b966c8d9bf"
     assert _digest(a["audit"]) == "cf4ec1a61728ece6"
-    assert _digest(a) == "dd6bdeda6863265b"
+    _check_synthetic_report(
+        a,
+        "dd6bdeda6863265b",
+        {
+            "polarity_reverse": {
+                "coef": -10.378785037547589,
+                "se": 4.753158427804527,
+                "z": -2.183555460056804,
+            },
+            "ln_rung_centered": {
+                "coef": 5.88221019624016,
+                "se": 3.954022315164054,
+                "z": 1.487652250641409,
+            },
+            "polarity_x_ln_rung": {
+                "coef": -7.301844376008666,
+                "se": 4.067099475668977,
+                "z": -1.7953444265849,
+            },
+        },
+    )
 
     args = _production_args(tmp_path)
     hsa.main([*args, "--out-dir", str(tmp_path / "b"), "--show-editor-win-rates",
@@ -1272,7 +1305,27 @@ def test_the_registered_analysis_gives_the_numbers_it_gave_before_the_safe_defau
     assert _digest(b["S_t"]) == "f9ec5234bfc7de6e"
     assert _digest(b["S_at_t_R"]) == "b8d824394f942cdc"
     assert _digest(b["block_b"]) == "473e587e1df7625d"
-    assert _digest(b) == "b10b9873baa1ab8b"
+    _check_synthetic_report(
+        b,
+        "b10b9873baa1ab8b",
+        {
+            "polarity_reverse": {
+                "coef": -13.891058638529554,
+                "se": 8.715993717832083,
+                "z": -1.593743534958015,
+            },
+            "ln_rung_centered": {
+                "coef": 1.8493417077279823e-15,
+                "se": 3.885675020374685,
+                "z": 4.759383371051075e-16,
+            },
+            "polarity_x_ln_rung": {
+                "coef": -1.9631911757502494e-15,
+                "se": 10.022561176333564,
+                "z": -1.9587719558010425e-16,
+            },
+        },
+    )
 
     # the defaults (no ranking, population from the score file) change nothing else
     hsa.main([*args, "--out-dir", str(tmp_path / "c")])
