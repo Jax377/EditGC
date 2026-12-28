@@ -40,10 +40,12 @@ A reference pixel (ref-px) is one pixel after scaling each axis to 512 pixels.
 
 ## Score an image pair
 
-[Image inference](examples/score_pair.py) requires CUDA, a separate RoMa v2 environment
-and the two EditGC checkpoints. The checkpoints are **not distributed with this release**.
-The [weight guide](docs/weights.md) gives their identifiers, checksums and loading instructions.
-The two CPU examples above run without them.
+Download the [EditGC weights](https://github.com/Jax377/EditGC/releases/tag/v0.1.0)
+for non-commercial research. The release includes the local scorer head and the
+updates learned by the matcher. To reconstruct the matcher on the CPU, supply the
+official RoMa v2.0.1 checkpoint and follow the [weight guide](docs/weights.md).
+[Image inference](examples/score_pair.py) requires CUDA and a separate RoMa v2
+environment. The two examples above work without any weights.
 
 ## Results and code
 

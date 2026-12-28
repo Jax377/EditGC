@@ -27,15 +27,20 @@ before reusing a historic manifest.
 
 We use [RoMa](https://github.com/Parskatt/RoMa) for the training loss and as a baseline.
 Its [MIT notice](docs/ROMA_LICENSE.txt) applies to the upstream code in the training patches.
-The [RoMa v2 authors](https://github.com/Parskatt/RoMaV2#license) identify the code
-outside DINOv3 as MIT. We use DINOv3 by Meta as the frozen encoder. The
+The training step in [geowarp_v2_lib.py](scripts/training/geowarp_v2_lib.py) adapts
+the forward pass of [RoMa v2.0.1](https://github.com/Parskatt/RoMaV2/tree/v2.0.1).
+The [RoMa v2 MIT notice](docs/ROMAV2_LICENSE.txt) covers that code.
+We use DINOv3 by Meta as the frozen encoder. The
 [DINOv3 license](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md)
 covers the DINO Materials and sets conditions for distribution and publication.
 
-The code license does not establish a license for the pretrained RoMa v2 tensors
-or for the two EditGC checkpoints. The [weight guide](docs/weights.md) describes
-which tensors are needed and how to verify them. The baseline libraries and their
-weights are subject to their own terms.
+The MIT software license does not cover the separately released model files.
+The [model card](docs/MODEL_CARD.md) describes the non-commercial research
+release, including the HoliCity conditions on the scorer. The release provides
+the learned differences and the independently trained scorer head. Obtain the
+original RoMa v2 weights separately. We do not grant rights to the base model
+or to third-party data. The [weight guide](docs/weights.md) explains how to
+verify each file.
 
 ## Editor outputs
 

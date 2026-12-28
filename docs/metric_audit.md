@@ -16,9 +16,11 @@ metrics report similarity and others report distance.
 Metric3D v2 gave a different ordering of a brightness change and a rotation on
 the synthetic fixture than on a Multi-Illumination photograph. The thesis reports
 this exception. The local area of EditGC also has a specific limitation here.
-The geometric changes in this fixture affect the whole frame. The scorer removes
-motion explained by a single homography when it measures local change. We evaluate
-local area separately on [constructed changes](../thesis/tables/results_known_answer.tex).
+The geometric changes in this fixture affect the whole frame. The network learns
+local changes from targets defined relative to a homography. At inference the readout
+excludes cells without a confident match when the fitted homography maps them
+outside the frame. We evaluate local area separately on
+[constructed changes](../thesis/tables/results_known_answer.tex).
 
 For a small example of the distinction run `python examples/readout.py` in the
 [project environment](setup.md). The [implementation checks](metric_fidelity.md)

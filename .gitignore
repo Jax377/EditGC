@@ -39,4 +39,5 @@ secrets/
 *.safetensors
 *.onnx
 *.gguf
+editgc-update.npz
 *.bin

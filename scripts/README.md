@@ -104,7 +104,9 @@ if __name__ == "__main__":
 
 [scorer_preflight.py](scorer_preflight.py) checks the matcher and head on the CPU.
 [geowarp_editor_tables.py](geowarp_editor_tables.py) aggregates scores for the editor
-comparison. [editor_figure_pairs.py](editor_figure_pairs.py) records the candidates for
+comparison. [scorer_local_column.py](scorer_local_column.py) computes the Local
+column using the saved threshold and the same population.
+[editor_figure_pairs.py](editor_figure_pairs.py) records the candidates for
 the examples shown in the thesis. These scripts require the original evaluation files.
 
 [human_study_sample.py](human_study_sample.py) selects the trials and builds the study

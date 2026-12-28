@@ -15,8 +15,9 @@ in the same way using the image height.
 | Pooled median, D′ | `geometry_scorer`, `scorer_median_refpx` | Median computed after pooling the maps to the 560 × 560 grid used by the scorer |
 
 The [scorer](../src/gconbench/scorer/head.py) uses the forward direction for the released
-configuration. Its [readout](../src/gconbench/scorer/readout.py) accounts for pixels
-carried out of frame by a whole-picture move. A small D alone can miss a moved object.
+configuration. Its [readout](../src/gconbench/scorer/readout.py) excludes cells from
+the local count when they lack a confident match and the fitted homography maps
+them out of frame. A small D alone can miss a moved object.
 Conversely, an edit can shift the entire picture with little local change.
 
 No confident input matches makes D undefined. A failed homography fit makes w undefined.

@@ -40,16 +40,19 @@ against the three tables without recomputing the scores.
 
 | Column | Definition |
 | --- | --- |
-| `changed_pct` | Percentage with D at least 0.2110 ref-px or no confident match |
-| `local_pct` | Percentage below the D threshold with at least 0.5% local area, excluding whole-picture moves above 1 ref-px |
-| `median_displacement_refpx` | Median D over the edits with a defined displacement |
+| `changed_pct` | Percentage with D at or above the calibrated threshold (reported as 0.2110 ref-px) or no confident match |
+| `local_pct` | Percentage of all edits with D below the threshold, at least 0.5% local area and a defined whole-picture move of at most 1 ref-px |
+| `median_displacement_refpx` | Median over all edits in the group. Undefined displacements rank above every finite value |
 | `_low`, `_high` | Reported interval endpoints. HoliCity uses panoramas as clusters, the other datasets use scenes |
 | `undefined_count` | Number of edits without D |
 | `median_lpips` | Median LPIPS for that group |
 
-The comparison includes unusable edits. The threshold was set on Multi-Illumination
-relights. Its false alarm rate depends on the scenes. The local column is a share of
-edits, whereas the scorer's raw area is a share of pixels in a single image.
+The comparison includes unusable edits. The calculation uses the unrounded
+threshold set on Multi-Illumination relights. Its false alarm rate depends on
+the scenes. The [Local column](../scripts/scorer_local_column.py) reports a share
+of edits, whereas the scorer's raw area is a share of pixels in a single image.
+An edit with D below the threshold but no reliable whole-picture estimate stays
+in the denominator and counts in neither column.
 
 ## Reproducing the experiment
 

@@ -11,5 +11,28 @@
       "sha256": "f561be9115896e42514d5e13c722238308d78035eeaab701a49e17650202dde8",
       "bytes": 4541490
     }
+  },
+  "update": {
+    "name": "editgc-update.npz",
+    "bytes": 359729663,
+    "sha256": "d48bf645cc07f014b94271bbbeb42bc839db662853f1b3ff893d89b0d4e68374",
+    "count": 424
+  },
+  "checkpoint": {
+    "model_kind": "ema",
+    "steps": 9000,
+    "run_id": "geowarp_v2_definitive_current_s3",
+    "base": "romav2_2.0.1",
+    "base_sha256": "1557dec0d21b62366465f7ff4d5fdf228cc695d0582e196ad2b80e05230828b7",
+    "excluded_prefixes": [
+      "f."
+    ],
+    "train_res": [
+      640,
+      640
+    ],
+    "sampling_seed": 3,
+    "ema_decay": 0.999,
+    "local_corr": "native"
   }
 }
