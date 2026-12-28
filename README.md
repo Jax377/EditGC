@@ -4,6 +4,8 @@
 
 Jacob Piazolo · Master's thesis at the Karlsruhe Institute of Technology (KIT) in cooperation with the Autonomous Vision Group, University of Tübingen
 
+[Read the thesis (PDF)](https://github.com/Jax377/EditGC/releases/download/v0.1.0/Piazolo_Masterarbeit.pdf) · [Citation and figure credits](thesis/README.md) · [Download weights](https://github.com/Jax377/EditGC/releases/tag/v0.1.0)
+
 When an image editor changes the lighting in a room, the furniture should stay in place.
 EditGC compares the original image with the edit. A fine-tuned RoMa v2 matcher estimates
 where each input pixel appears in the edit. The median displacement can miss a change to
@@ -67,8 +69,9 @@ Use [CITATION.cff](CITATION.cff) to cite this code. The original software is ava
 under the [MIT license](LICENSE). The [data and model notes](DATA_LICENSES.md) cover
 third-party components, including RoMa and Meta's DINOv3. See also the
 [editor terms](docs/editor-terms.md), [Vertex AI experiment record](docs/vertex-benchmark.md)
-and [comparison model terms](docs/metric-terms.md). Source images, editor outputs,
-individual study responses and hand-audit labels are excluded.
+and [comparison model terms](docs/metric-terms.md). The thesis and its illustrations
+are separate from the software license. The code archive excludes the source image
+collections, individual study responses and hand-audit labels.
 
 ## Use of generative AI
 

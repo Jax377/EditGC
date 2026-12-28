@@ -5,6 +5,10 @@ The source datasets, image edits, pretrained models and EditGC checkpoints are
 distributed separately from the code or remain with their providers. The manifest
 field `license` records the source of a pair. It does not grant permission to share it.
 
+The [thesis and figure credits](thesis/README.md) identify the sources and
+transformations of the illustrated examples. The PDF is a separate release asset.
+The software license does not extend to the text or the illustrations.
+
 The [editor terms](docs/editor-terms.md) distinguish the models, their outputs
 and publication of benchmarks. The [comparison model inventory](docs/metric-terms.md)
 records software and checkpoint terms for the baselines. This review covers the

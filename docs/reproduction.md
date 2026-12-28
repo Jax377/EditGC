@@ -3,8 +3,9 @@
 The release contains code, configurations and the tabular results. The
 [table files](../thesis/tables) preserve the body of each selected LaTeX table
 at the precision printed by the original generators. They are fragments for
-use with the thesis, not standalone documents. The manuscript, the development
-archive and the underlying image collections are separate.
+use with the thesis, not standalone documents. The [thesis PDF and figure credits](../thesis/README.md)
+are available separately. The development archive and source image collections
+are excluded.
 
 ## Checks that work from a clone
 

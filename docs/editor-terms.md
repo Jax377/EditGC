@@ -1,8 +1,9 @@
 # Image editors and published results
 
-The repository contains prompts, settings, software for calling the editors and
-numerical results. It does not contain model-generated images, editor checkpoint
-files, account identifiers or credentials. The [environment record](../SETUP_LOG.md)
+The code archive contains prompts, settings, software for calling the editors and
+numerical results. The [thesis](../thesis/README.md) illustrates selected edits.
+The release excludes the image collections, editor checkpoints, account identifiers
+and credentials. The [environment record](../SETUP_LOG.md)
 gives the model identifiers used in the experiments.
 
 An input photograph, the editor software, its parameters and the generated image
