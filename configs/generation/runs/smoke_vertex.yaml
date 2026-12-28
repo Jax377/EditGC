@@ -1,0 +1,35 @@
+run_id: smoke_vertex
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: raw/seed_inputs
+  source_id: user_seed_inputs
+  source_version: v1
+  license: user-supplied
+  glob: "*.png"
+  limit: 5
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: vertex_gemini_nano_banana_pro
+    location: global
+    routing: payg
+    request_timeout_s: 60
+    default_params:
+      image_size: "2K"
+      aspect_ratio: match_input_image
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 4
+  per_call_timeout_s: 90
+
+retry:
+  max_attempts: 3
+  base_ms: 1000
+  cap_ms: 5000

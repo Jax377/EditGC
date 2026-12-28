@@ -1,0 +1,21 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Measure & AUROC $\uparrow$ & Accuracy $\uparrow$ & Cohen's $\kappa$ $\uparrow$ & Undefined \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Local violation}, 281 with a local violation and 107 without one} \\
+Area $a$ & \textbf{0.721} & \textbf{61.1\,\%} & \textbf{0.26} & 0 / 0 \\
+Move $w$ & 0.519 & 42.8\,\% & $-$0.01 & 1 / 1 \\
+Median $D'$ & 0.518 & 42.8\,\% & $-$0.02 & 1 / 1 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Whole-picture move}, 101 marked as moved and 287 not} \\
+Area $a$ & 0.627 & 60.1\,\% & 0.16 & 0 / 0 \\
+Move $w$ & \textbf{0.860} & 80.4\,\% & 0.54 & 1 / 1 \\
+Median $D'$ & 0.850 & \textbf{81.4\,\%} & \textbf{0.57} & 1 / 1 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Any violation}, 319 violated and 69 unchanged edits} \\
+Area $a$ & \textbf{0.710} & \textbf{55.4\,\%} & \textbf{0.17} & 0 / 0 \\
+Move $w$ & 0.672 & 46.9\,\% & 0.11 & 2 / 0 \\
+Median $D'$ & 0.670 & 47.9\,\% & 0.12 & 2 / 0 \\
+\bottomrule
+\end{tabular}

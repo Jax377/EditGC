@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the EditGC implementation or benchmark."
+type: software
+title: "EditGC: Benchmarking Geometric Consistency in Conditional Image Generation"
+authors:
+  - family-names: Piazolo
+    given-names: Jacob
+repository-code: "https://github.com/Jax377/EditGC"
+license: MIT
+keywords:
+  - image editing
+  - geometric consistency
+  - dense matching
+  - computer vision

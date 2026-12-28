@@ -1,0 +1,28 @@
+\setlength{\tabcolsep}{1.5pt}
+\newcommand{\editbar}[1]{\hspace{.62em}\makebox[9mm][l]{\rlap{\color[gray]{.91}\rule[.25ex]{9mm}{.62ex}}{\color[gray]{.33}\rule[.25ex]{#1\dimexpr 0.09mm\relax}{.62ex}}}\hspace{.21em}\makebox[2.21em][r]{#1}}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{3}{r@{\hspace{.29em}}r@{\hspace{.29em}}r}@{}}
+\toprule
+ & \multicolumn{3}{c}{Hypersim} & \multicolumn{3}{c}{HoliCity} & \multicolumn{3}{c}{Multi-Illumination} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Editor & Changed & $D$ & Local & Changed & $D$ & Local & Changed & $D$ & Local \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Geometry-preserving prompts}} \\
+Nano Banana Pro & \editbar{2.3} & 0.08 & 12.2 & \editbar{2.9} & 0.09 & 30.8 & \editbar{2.1} & 0.09 & 10.4 \\
+GPT Image 2 & \editbar{93.5} & 0.46 & 1.7 & \editbar{88.9} & 0.39 & 6.4 & \editbar{87.5} & 0.44 & 0.0 \\
+FLUX.2 klein 4B & \editbar{13.6} & 0.13 & 16.0 & \editbar{22.3} & 0.14 & 22.1 & \editbar{47.9} & 0.21 & 2.1 \\
+FLUX.2 dev & \editbar{4.7} & 0.08 & 16.0 & \editbar{24.4} & 0.12 & 16.1 & \editbar{14.6} & 0.09 & 0.0 \\
+Qwen-Image-Edit & \editbar{83.4} & 1.08 & 3.6 & \editbar{89.9} & 2.37 & 6.1 & \editbar{100.0} & 3.20 & 0.0 \\
+InstructPix2Pix & \editbar{14.2} & 0.09 & 12.1 & \editbar{6.8} & 0.13 & 24.2 & \editbar{10.4} & 0.07 & 8.3 \\
+OmniGen2 & \editbar{99.2} & 19.35 & 0.5 & \editbar{28.0} & 0.09 & 14.4 & \editbar{97.9} & 27.11 & 2.1 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Geometry-changing prompts}} \\
+Nano Banana Pro & \editbar{17.6} & 0.05 & 39.2 & \editbar{20.6} & 0.05 & 37.4 & \editbar{29.2} & 0.06 & 37.5 \\
+GPT Image 2 & \editbar{97.4} & 10.56 & 1.7 & \editbar{98.4} & 17.36 & 1.1 & \editbar{100.0} & 3.91 & 0.0 \\
+FLUX.2 klein 4B & \editbar{36.0} & 0.13 & 22.5 & \editbar{40.9} & 0.15 & 24.2 & \editbar{45.8} & 0.16 & 12.5 \\
+FLUX.2 dev & \editbar{36.4} & 0.08 & 24.7 & \editbar{39.3} & 0.12 & 30.6 & \editbar{50.0} & 0.17 & 20.8 \\
+Qwen-Image-Edit & \editbar{95.1} & 9.23 & 1.2 & \editbar{99.0} & 29.35 & 0.8 & \editbar{93.8} & 6.97 & 2.1 \\
+InstructPix2Pix & \editbar{42.3} & 0.15 & 11.6 & \editbar{30.1} & 0.14 & 18.8 & \editbar{27.1} & 0.11 & 6.2 \\
+OmniGen2 & \editbar{94.2} & 22.26 & 4.0 & \editbar{20.4} & 0.08 & 22.9 & \editbar{93.8} & 29.69 & 6.2 \\
+\bottomrule
+\end{tabular*}

@@ -1,0 +1,16 @@
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+ & Motion & & & \multicolumn{3}{c}{After fine-tuning} & \multicolumn{1}{c}{Chosen run} \\
+\cmidrule(lr){5-7}\cmidrule(l){8-8}
+Dataset & (px) & Pairs & Before & Chosen & Run 2 & Run 3 & Change [95\,\% CI] \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Median error (px) $\downarrow$}} \\
+HoliCity & $<3$ & 450 & 0.2405 & 0.2388 & 0.2393 & 0.2386 & $-$0.0017 [$-$0.0055, $+$0.0006] \\
+ & $[3,8)$ & 300 & 0.1808 & 0.1695 & 0.1705 & 0.1686 & $-$0.0113 [$-$0.0166, $-$0.0066] \\
+ & $[8,20]$ & 450 & 0.1288 & 0.1211 & 0.1219 & 0.1213 & $-$0.0077 [$-$0.0116, $-$0.0048] \\
+ & $>20$ & 534 & 0.1788 & 0.1744 & 0.1755 & 0.1763 & $-$0.0044 [$-$0.0104, $+$0.0001] \\
+Hypersim & $>20$ & 300 & 0.3900 & 0.3382 & 0.3381 & 0.3369 & $-$0.0519 [$-$0.0861, $-$0.0219] \\
+ScanNet++ & $>20$ & 424 & 1.0354 & 1.0171 & 1.0160 & 1.0100 & $-$0.0183 [$-$0.0772, $+$0.0098] \\
+\bottomrule
+\end{tabular}

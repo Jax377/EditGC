@@ -1,0 +1,42 @@
+# Local environments and tools
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+*.log
+
+# Local settings and credentials
+.env
+.env.*
+.envrc*
+secrets/
+*.pem
+*.key
+
+# Downloaded sources, training runs and model files
+/data/
+/external/
+/runs/*
+!/runs/lighting-and-displacement.zip
+/weights/
+/wandb/
+/scratch/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+*.bin

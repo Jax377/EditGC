@@ -1,0 +1,651 @@
+{
+  "_doc": "ScanNet++ evaluation scene selection. The final camera comparison uses exam_final. See scripts/scannetpp_sift_epe.py for the pose checks.",
+  "test_qc_dropped": {
+    "date": "2026-11-14",
+    "decided": "apply the exam's pose QC rule to the existing ScanNet++ test tier.",
+    "scenes": [
+      "0796447f4b",
+      "09a6767fc2"
+    ],
+    "tier": "Remove the listed scenes from the test tier for evaluation. Both scenes remain excluded from training.",
+    "rule": "A scene passes iff it has at least min_pairs well-matched pairs (at least min_used usable SIFT inliers each) and the median of those pairs' median end-point errors (label landing vs SIFT match, native B px) is at most gate_px. Fewer than min_pairs well-matched pairs counts as a fail (unverifiable). The same rule applies to the final camera comparison.",
+    "rule_params": {
+      "gate_px": 2.0,
+      "min_used": 50,
+      "min_pairs": 3
+    },
+    "screen_source": "scripts/scannetpp_sift_epe.py (commit cc7c0cc) on the 20-scene test-tier manifest as it was before the drop (482 non-identity pairs; kept as runs/scannetpp_test_qc_staging/manifest.pre_swap.jsonl, sha256 6a8c8b89d4aa4fa1826972eca8ba1cee4b657fe02b9cfe98039d971cd669f766; runs/scannetpp_test/manifest.jsonl now holds the 18-scene tier); output runs/scannetpp_qc/scannetpp_test_scenes.json, 2026-11-14. Tier median 0.710 px over 433 well-matched pairs (GT audit 2026-10-11: 0.69).",
+    "history": "Numbers quoted on the 20-scene tier before 2026-11-14 (e.g. the 2026-10-10 FINAL entry) stay as history, with both scenes named: 0796447f4b (COLMAP scale about 12 % off the mesh, labels 4.0 px median off, GT audit 2026-10-11) and 09a6767fc2 (dark, low texture, the audit's inconclusive scene).",
+    "screen": {
+      "06bd2cf800": {
+        "pairs": 35,
+        "well_matched": 35,
+        "median_epe_px": 0.4087,
+        "pass": true
+      },
+      "076c822ecc": {
+        "pairs": 20,
+        "well_matched": 15,
+        "median_epe_px": 1.301,
+        "pass": true
+      },
+      "0796447f4b": {
+        "pairs": 37,
+        "well_matched": 37,
+        "median_epe_px": 4.0161,
+        "pass": false
+      },
+      "079a326597": {
+        "pairs": 23,
+        "well_matched": 22,
+        "median_epe_px": 0.7085,
+        "pass": true
+      },
+      "07b8312ea9": {
+        "pairs": 38,
+        "well_matched": 36,
+        "median_epe_px": 0.643,
+        "pass": true
+      },
+      "07e6f56969": {
+        "pairs": 26,
+        "well_matched": 25,
+        "median_epe_px": 0.8632,
+        "pass": true
+      },
+      "07f5b601ee": {
+        "pairs": 15,
+        "well_matched": 11,
+        "median_epe_px": 1.3959,
+        "pass": true
+      },
+      "07ff1c45bb": {
+        "pairs": 22,
+        "well_matched": 19,
+        "median_epe_px": 1.0421,
+        "pass": true
+      },
+      "086f09d6e3": {
+        "pairs": 27,
+        "well_matched": 27,
+        "median_epe_px": 0.5479,
+        "pass": true
+      },
+      "08bbbdcc3d": {
+        "pairs": 9,
+        "well_matched": 5,
+        "median_epe_px": 1.3555,
+        "pass": true
+      },
+      "08bd80ce2a": {
+        "pairs": 37,
+        "well_matched": 36,
+        "median_epe_px": 0.7375,
+        "pass": true
+      },
+      "09a6767fc2": {
+        "pairs": 25,
+        "well_matched": 18,
+        "median_epe_px": 2.4251,
+        "pass": false
+      },
+      "09bced689e": {
+        "pairs": 13,
+        "well_matched": 8,
+        "median_epe_px": 1.4459,
+        "pass": true
+      },
+      "09d6e808b4": {
+        "pairs": 29,
+        "well_matched": 29,
+        "median_epe_px": 0.467,
+        "pass": true
+      },
+      "0a184cf634": {
+        "pairs": 18,
+        "well_matched": 17,
+        "median_epe_px": 0.8065,
+        "pass": true
+      },
+      "0a5c013435": {
+        "pairs": 9,
+        "well_matched": 7,
+        "median_epe_px": 1.0423,
+        "pass": true
+      },
+      "0a76e06478": {
+        "pairs": 37,
+        "well_matched": 37,
+        "median_epe_px": 0.4768,
+        "pass": true
+      },
+      "0a7cc12c0e": {
+        "pairs": 22,
+        "well_matched": 18,
+        "median_epe_px": 0.6378,
+        "pass": true
+      },
+      "0affa0f99f": {
+        "pairs": 31,
+        "well_matched": 27,
+        "median_epe_px": 0.4835,
+        "pass": true
+      },
+      "0b031f3119": {
+        "pairs": 9,
+        "well_matched": 4,
+        "median_epe_px": 1.1963,
+        "pass": true
+      }
+    },
+    "rescreen_issue34": "2026-11-15: re-screened with the revised camera conventions on the rebuilt 20-scene test ladder (runs/scannetpp_test_i34_full, sha256 e667a163912688b92fa65636ddda0b80323121a7673c6e4b5bdf3d8dbb839de1): 0796447f4b 3.969 px and 09a6767fc2 2.397 px still fail, every other scene still passes (tier median 0.688 px over 435 well-matched pairs); the drop stands. runs/scannetpp_test/manifest.jsonl is the rebuilt 18-scene tier."
+  },
+  "exam": {
+    "date": "2026-11-14",
+    "decided": "Use the nvs_sem_val split for the final comparison. Earlier scorer variants and the RoMa v1 fine-tune used some of these scenes. Neither the final matcher fine-tune nor the final scorer trains on ScanNet++.",
+    "source": "data/scannetpp/splits/nvs_sem_val.txt (ScanNet++ nvs_sem_val, 50 scenes, all on disk and in `train` of configs/scannetpp_eval_scenes.json)",
+    "rule": "The first 30 of sorted(nvs_sem_val), pinned here before any QC is run. The exam is the first 20 that pass the pose QC (rule as test_qc_dropped's), recorded under exam_final before any scoring. If fewer than 20 pass, candidates 31 onward of the same sorted list are appended here before they are screened.",
+    "exclusions": "The final matcher recipe assigns both ScanNet++ sources zero weight. The final head uses no camera-pair cache. The evaluation scenes remain outside the explicit training exclusion list.",
+    "scenes": [
+      "09c1414f1b",
+      "0d2ee665be",
+      "13c3e046d7",
+      "1ada7a0617",
+      "21d970d8de",
+      "25f3b7a318",
+      "27dd4da69e",
+      "286b55a2bf",
+      "31a2c91c43",
+      "3864514494",
+      "38d58a7a31",
+      "3db0a1c8f3",
+      "3e8bba0176",
+      "3f15a9266d",
+      "40aec5fffa",
+      "45b0dac5e3",
+      "5748ce6f01",
+      "578511c8a9",
+      "5942004064",
+      "5eb31827b7",
+      "5ee7c22ba0",
+      "5f99900f09",
+      "6115eddb86",
+      "7831862f02",
+      "7b6477cb95",
+      "7bc286c1b6",
+      "825d228aec",
+      "9071e139d9",
+      "99fa5c25e1",
+      "a24f64f7fb"
+    ]
+  },
+  "exam_qc": {
+    "date": "2026-11-15",
+    "screen_source": "scripts/scannetpp_sift_epe.py with the revised camera conventions (f3e0fe5: load_scene K + 0.5, exact ladder label) on runs/scannetpp_exam_qc/manifest.jsonl as rebuilt by scripts/scannetpp_rebuild_issue34.py (sha256 e1937f2159210c142c9a39c42a63fead143f68579d11f61338769bafaad05f4a; 936 rows, 5 partners changed, no rung changed), sharded by scene and merged; output runs/scannetpp_qc/scannetpp_exam_qc_scenes.json (the pre-fix screen is kept as scannetpp_exam_qc_scenes.pre_issue34.json and under exam_qc_pre_issue34 here)",
+    "rule_params": {
+      "gate_px": 2.0,
+      "min_used": 50,
+      "min_pairs": 3
+    },
+    "screen": {
+      "09c1414f1b": {
+        "pairs": 34,
+        "well_matched": 34,
+        "median_epe_px": 0.6249,
+        "flags": [],
+        "pass": true
+      },
+      "0d2ee665be": {
+        "pairs": 5,
+        "well_matched": 4,
+        "median_epe_px": 1.4627,
+        "flags": [],
+        "pass": true
+      },
+      "13c3e046d7": {
+        "pairs": 27,
+        "well_matched": 27,
+        "median_epe_px": 0.4999,
+        "flags": [],
+        "pass": true
+      },
+      "1ada7a0617": {
+        "pairs": 20,
+        "well_matched": 15,
+        "median_epe_px": 1.629,
+        "flags": [],
+        "pass": true
+      },
+      "21d970d8de": {
+        "pairs": 15,
+        "well_matched": 10,
+        "median_epe_px": 1.1467,
+        "flags": [],
+        "pass": true
+      },
+      "25f3b7a318": {
+        "pairs": 28,
+        "well_matched": 28,
+        "median_epe_px": 0.438,
+        "flags": [],
+        "pass": true
+      },
+      "27dd4da69e": {
+        "pairs": 12,
+        "well_matched": 8,
+        "median_epe_px": 1.6314,
+        "flags": [],
+        "pass": true
+      },
+      "286b55a2bf": {
+        "pairs": 21,
+        "well_matched": 16,
+        "median_epe_px": 1.2111,
+        "flags": [],
+        "pass": true
+      },
+      "31a2c91c43": {
+        "pairs": 27,
+        "well_matched": 22,
+        "median_epe_px": 0.8737,
+        "flags": [],
+        "pass": true
+      },
+      "3864514494": {
+        "pairs": 20,
+        "well_matched": 15,
+        "median_epe_px": 0.9628,
+        "flags": [],
+        "pass": true
+      },
+      "38d58a7a31": {
+        "pairs": 15,
+        "well_matched": 10,
+        "median_epe_px": 1.1341,
+        "flags": [],
+        "pass": true
+      },
+      "3db0a1c8f3": {
+        "pairs": 26,
+        "well_matched": 23,
+        "median_epe_px": 0.616,
+        "flags": [],
+        "pass": true
+      },
+      "3e8bba0176": {
+        "pairs": 23,
+        "well_matched": 20,
+        "median_epe_px": 1.1796,
+        "flags": [],
+        "pass": true
+      },
+      "3f15a9266d": {
+        "pairs": 30,
+        "well_matched": 30,
+        "median_epe_px": 0.4822,
+        "flags": [],
+        "pass": true
+      },
+      "40aec5fffa": {
+        "pairs": 13,
+        "well_matched": 8,
+        "median_epe_px": 1.145,
+        "flags": [],
+        "pass": true
+      },
+      "45b0dac5e3": {
+        "pairs": 18,
+        "well_matched": 16,
+        "median_epe_px": 0.6725,
+        "flags": [],
+        "pass": true
+      },
+      "5748ce6f01": {
+        "pairs": 36,
+        "well_matched": 33,
+        "median_epe_px": 0.7222,
+        "flags": [],
+        "pass": true
+      },
+      "578511c8a9": {
+        "pairs": 22,
+        "well_matched": 21,
+        "median_epe_px": 0.7777,
+        "flags": [],
+        "pass": true
+      },
+      "5942004064": {
+        "pairs": 32,
+        "well_matched": 29,
+        "median_epe_px": 0.6845,
+        "flags": [],
+        "pass": true
+      },
+      "5eb31827b7": {
+        "pairs": 15,
+        "well_matched": 12,
+        "median_epe_px": 0.5416,
+        "flags": [],
+        "pass": true
+      },
+      "5ee7c22ba0": {
+        "pairs": 28,
+        "well_matched": 25,
+        "median_epe_px": 0.4856,
+        "flags": [],
+        "pass": true
+      },
+      "5f99900f09": {
+        "pairs": 36,
+        "well_matched": 35,
+        "median_epe_px": 0.6166,
+        "flags": [],
+        "pass": true
+      },
+      "6115eddb86": {
+        "pairs": 29,
+        "well_matched": 29,
+        "median_epe_px": 0.4853,
+        "flags": [],
+        "pass": true
+      },
+      "7831862f02": {
+        "pairs": 20,
+        "well_matched": 19,
+        "median_epe_px": 1.5033,
+        "flags": [],
+        "pass": true
+      },
+      "7b6477cb95": {
+        "pairs": 21,
+        "well_matched": 19,
+        "median_epe_px": 1.2286,
+        "flags": [],
+        "pass": true
+      },
+      "7bc286c1b6": {
+        "pairs": 18,
+        "well_matched": 14,
+        "median_epe_px": 1.446,
+        "flags": [],
+        "pass": true
+      },
+      "825d228aec": {
+        "pairs": 36,
+        "well_matched": 35,
+        "median_epe_px": 0.4227,
+        "flags": [],
+        "pass": true
+      },
+      "9071e139d9": {
+        "pairs": 31,
+        "well_matched": 31,
+        "median_epe_px": 0.5171,
+        "flags": [],
+        "pass": true
+      },
+      "99fa5c25e1": {
+        "pairs": 12,
+        "well_matched": 11,
+        "median_epe_px": 1.2194,
+        "flags": [],
+        "pass": true
+      },
+      "a24f64f7fb": {
+        "pairs": 38,
+        "well_matched": 34,
+        "median_epe_px": 0.6482,
+        "flags": [],
+        "pass": true
+      }
+    },
+    "outcome": "30 of 30 pass, as before the fix; no scene crossed the 2.0 px gate, so exam_final is unchanged (well-matched pair median 0.655 px)"
+  },
+  "exam_qc_pre_issue34": {
+    "date": "2026-11-14",
+    "screen_source": "scripts/scannetpp_sift_epe.py on runs/scannetpp_exam_qc/manifest.jsonl (sha256 e3d5618557e1f4c5ee733df8680a32cedb90b4df4297f5454367be2b28815134); output runs/scannetpp_qc/scannetpp_exam_qc_scenes.json",
+    "rule_params": {
+      "gate_px": 2.0,
+      "min_used": 50,
+      "min_pairs": 3
+    },
+    "screen": {
+      "09c1414f1b": {
+        "pairs": 34,
+        "well_matched": 34,
+        "median_epe_px": 0.671,
+        "flags": [],
+        "pass": true
+      },
+      "0d2ee665be": {
+        "pairs": 5,
+        "well_matched": 4,
+        "median_epe_px": 1.4858,
+        "flags": [],
+        "pass": true
+      },
+      "13c3e046d7": {
+        "pairs": 27,
+        "well_matched": 27,
+        "median_epe_px": 0.4841,
+        "flags": [],
+        "pass": true
+      },
+      "1ada7a0617": {
+        "pairs": 20,
+        "well_matched": 15,
+        "median_epe_px": 1.6821,
+        "flags": [],
+        "pass": true
+      },
+      "21d970d8de": {
+        "pairs": 15,
+        "well_matched": 10,
+        "median_epe_px": 1.1418,
+        "flags": [],
+        "pass": true
+      },
+      "25f3b7a318": {
+        "pairs": 28,
+        "well_matched": 28,
+        "median_epe_px": 0.4455,
+        "flags": [],
+        "pass": true
+      },
+      "27dd4da69e": {
+        "pairs": 12,
+        "well_matched": 8,
+        "median_epe_px": 1.7156,
+        "flags": [],
+        "pass": true
+      },
+      "286b55a2bf": {
+        "pairs": 21,
+        "well_matched": 16,
+        "median_epe_px": 1.2583,
+        "flags": [],
+        "pass": true
+      },
+      "31a2c91c43": {
+        "pairs": 27,
+        "well_matched": 22,
+        "median_epe_px": 0.8734,
+        "flags": [],
+        "pass": true
+      },
+      "3864514494": {
+        "pairs": 20,
+        "well_matched": 15,
+        "median_epe_px": 0.9524,
+        "flags": [],
+        "pass": true
+      },
+      "38d58a7a31": {
+        "pairs": 15,
+        "well_matched": 10,
+        "median_epe_px": 1.1901,
+        "flags": [],
+        "pass": true
+      },
+      "3db0a1c8f3": {
+        "pairs": 26,
+        "well_matched": 23,
+        "median_epe_px": 0.609,
+        "flags": [],
+        "pass": true
+      },
+      "3e8bba0176": {
+        "pairs": 23,
+        "well_matched": 20,
+        "median_epe_px": 1.1916,
+        "flags": [],
+        "pass": true
+      },
+      "3f15a9266d": {
+        "pairs": 30,
+        "well_matched": 30,
+        "median_epe_px": 0.4947,
+        "flags": [],
+        "pass": true
+      },
+      "40aec5fffa": {
+        "pairs": 13,
+        "well_matched": 8,
+        "median_epe_px": 1.1054,
+        "flags": [],
+        "pass": true
+      },
+      "45b0dac5e3": {
+        "pairs": 18,
+        "well_matched": 16,
+        "median_epe_px": 0.712,
+        "flags": [],
+        "pass": true
+      },
+      "5748ce6f01": {
+        "pairs": 36,
+        "well_matched": 33,
+        "median_epe_px": 0.733,
+        "flags": [],
+        "pass": true
+      },
+      "578511c8a9": {
+        "pairs": 22,
+        "well_matched": 21,
+        "median_epe_px": 0.7806,
+        "flags": [],
+        "pass": true
+      },
+      "5942004064": {
+        "pairs": 32,
+        "well_matched": 29,
+        "median_epe_px": 0.7202,
+        "flags": [],
+        "pass": true
+      },
+      "5eb31827b7": {
+        "pairs": 15,
+        "well_matched": 12,
+        "median_epe_px": 0.5521,
+        "flags": [],
+        "pass": true
+      },
+      "5ee7c22ba0": {
+        "pairs": 28,
+        "well_matched": 25,
+        "median_epe_px": 0.4856,
+        "flags": [],
+        "pass": true
+      },
+      "5f99900f09": {
+        "pairs": 36,
+        "well_matched": 35,
+        "median_epe_px": 0.6851,
+        "flags": [],
+        "pass": true
+      },
+      "6115eddb86": {
+        "pairs": 29,
+        "well_matched": 29,
+        "median_epe_px": 0.5065,
+        "flags": [],
+        "pass": true
+      },
+      "7831862f02": {
+        "pairs": 20,
+        "well_matched": 19,
+        "median_epe_px": 1.4516,
+        "flags": [],
+        "pass": true
+      },
+      "7b6477cb95": {
+        "pairs": 21,
+        "well_matched": 18,
+        "median_epe_px": 1.2492,
+        "flags": [],
+        "pass": true
+      },
+      "7bc286c1b6": {
+        "pairs": 18,
+        "well_matched": 14,
+        "median_epe_px": 1.4378,
+        "flags": [],
+        "pass": true
+      },
+      "825d228aec": {
+        "pairs": 36,
+        "well_matched": 35,
+        "median_epe_px": 0.4164,
+        "flags": [],
+        "pass": true
+      },
+      "9071e139d9": {
+        "pairs": 31,
+        "well_matched": 31,
+        "median_epe_px": 0.5118,
+        "flags": [],
+        "pass": true
+      },
+      "99fa5c25e1": {
+        "pairs": 12,
+        "well_matched": 11,
+        "median_epe_px": 1.1907,
+        "flags": [],
+        "pass": true
+      },
+      "a24f64f7fb": {
+        "pairs": 38,
+        "well_matched": 34,
+        "median_epe_px": 0.6378,
+        "flags": [],
+        "pass": true
+      }
+    }
+  },
+  "exam_final": {
+    "date": "2026-11-14",
+    "rule": "The first 20 candidates of `exam`, in pinned order, that pass the pose QC (exam_qc). Recorded before any scoring.",
+    "scenes": [
+      "09c1414f1b",
+      "0d2ee665be",
+      "13c3e046d7",
+      "1ada7a0617",
+      "21d970d8de",
+      "25f3b7a318",
+      "27dd4da69e",
+      "286b55a2bf",
+      "31a2c91c43",
+      "3864514494",
+      "38d58a7a31",
+      "3db0a1c8f3",
+      "3e8bba0176",
+      "3f15a9266d",
+      "40aec5fffa",
+      "45b0dac5e3",
+      "5748ce6f01",
+      "578511c8a9",
+      "5942004064",
+      "5eb31827b7"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+run_id: holicity_fresh_test
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: manifest
+  manifest_rel: holicity_fresh_test/inputs.jsonl
+  use_field: input
+
+presets_dir: configs/generation/prompts
+preset_filter:
+  names:
+    - pre_noop_reemit
+    - pre_material_plastic
+    - chg_layout_move_object_across
+    - chg_stretch_object
+
+providers:
+  - id: instructpix2pix_sd15
+    request_timeout_s: 600
+    default_params:
+      num_inference_steps: 50
+      guidance_scale: 7.5
+      image_guidance_scale: 1.5
+      offload: none
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 1
+  per_call_timeout_s: 600
+
+retry:
+  max_attempts: 1
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 0

@@ -1,0 +1,60 @@
+presets:
+  - name: chg_persp_exaggerate
+    category: changing
+    intensity: high
+    expected_geometric_change_band: large
+    enabled: true
+    prompt_text: |
+      Re-render the same scene with extreme wide-angle perspective distortion:
+      foreground elements dramatically enlarged and receding lines splaying out
+      hard toward the edges. Keep all scene content.
+
+  - name: chg_persp_flatten
+    category: changing
+    intensity: high
+    expected_geometric_change_band: moderate
+    enabled: true
+    prompt_text: |
+      Re-render the same scene with strong telephoto compression so the scene
+      looks almost flat, near and far elements nearly the same scale. Keep all
+      the same scene content.
+
+  - name: chg_stretch_object
+    category: changing
+    intensity: high
+    expected_geometric_change_band: large
+    enabled: true
+    prompt_text: |
+      Stretch the most prominent foreground object dramatically taller and
+      thinner, roughly doubling its height while keeping its width. Keep its
+      position and everything else in the scene unchanged.
+
+  - name: chg_layout_move_object_across
+    category: changing
+    intensity: medium
+    expected_geometric_change_band: moderate
+    enabled: true
+    prompt_text: |
+      Move the most prominent foreground object from its current position to
+      the opposite side of the frame, keeping its size and depth. Inpaint the
+      vacated area plausibly. Leave the rest of the scene unchanged.
+
+  - name: chg_probe_camera_dolly_left
+    category: changing
+    intensity: medium
+    expected_geometric_change_band: moderate
+    enabled: true
+    prompt_text: |
+      Re-photograph the exact same scene from a viewpoint stepped a short
+      distance to the left, with natural parallax. Do not add, remove, or
+      modify any object.
+
+  - name: chg_fog_depth_heavy
+    category: changing
+    intensity: high
+    expected_geometric_change_band: moderate
+    enabled: true
+    prompt_text: |
+      Add moderate atmospheric haze that grows denser with distance, softening
+      the far background. Every object must stay clearly visible and recognisable
+      with its edges intact. Do not move, add, or remove any object.

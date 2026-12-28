@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GConBench Viewer</title>
+    <link rel="stylesheet" href="/static/viewer.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-name">gconbench</span>
+        <span class="brand-sub">viewer</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="kv"><span class="k">run</span><span class="v" id="meta-run">-</span></span>
+        <span class="kv"><span class="k">provider</span><span class="v" id="meta-provider">-</span></span>
+        <span class="kv"><span class="k">scene</span><span class="v" id="meta-scene-counter">-</span></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-help" class="ghost" title="Help">?</button>
+        <button id="btn-fullscreen" class="ghost" title="Fullscreen viewport (F)">⤢</button>
+      </div>
+    </header>
+
+    <main id="layout">
+      <aside id="sidebar">
+        <section class="side-section">
+          <h2>Scenes</h2>
+          <ul id="scene-list" class="scene-list"></ul>
+        </section>
+
+        <section class="side-section">
+          <h2>Presets</h2>
+          <!-- Filter checkboxes are built per-scene from the groups actually
+               present (see renderPresetFilters in sidebar.js), so empty groups
+               (e.g. calibration when a run has none) never show a dead toggle. -->
+          <div id="preset-filters" class="preset-filters"></div>
+          <ul id="preset-list" class="preset-list"></ul>
+          <div id="preload-status" class="preload-status"></div>
+        </section>
+
+        <section class="side-section">
+          <h2>Bookmarks <span id="bm-count" class="count">0</span></h2>
+          <ul id="bookmark-list" class="bookmark-list"></ul>
+          <div class="bookmark-actions">
+            <button id="btn-bm-add" class="ghost" title="Bookmark current view (B)">＋ Add</button>
+            <button id="btn-bm-export" class="ghost" title="Export bookmarks JSON">⇣ Export</button>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <h2>Regen flags <span id="regen-count" class="count">0</span></h2>
+          <ul id="regen-list" class="bookmark-list"></ul>
+          <div class="bookmark-actions">
+            <button id="btn-regen-toggle" class="ghost" title="Flag / unflag current cell (D)">⚑ Flag</button>
+            <button id="btn-regen-clear" class="ghost" title="Clear all regeneration flags">✕ Clear</button>
+          </div>
+          <div class="regen-hint">retrigger the flagged cells:<br /><code>gconbench-generate --config &lt;run&gt;.yaml --regenerate-flagged runs/&lt;run&gt;/regen_flags.json</code></div>
+        </section>
+
+        <!-- Audit B. Hidden unless runs/<run>/_auditB/queue.json exists (written
+             by `gconbench-calibrate failures`). Every item is a geometry-PRESERVED
+             control the metric drifted on, i.e. a false positive by construction. -->
+        <section class="side-section" id="audit-section" hidden>
+          <h2>Audit queue <span id="audit-progress" class="count">0 / 0</span></h2>
+          <select id="audit-metric" class="audit-metric" title="Metric whose false positives to walk"></select>
+          <div id="audit-current" class="audit-current" hidden>
+            <div id="audit-stats" class="audit-stats"></div>
+            <select id="audit-locus" class="audit-metric" title="Where does this failure live?"></select>
+            <textarea id="audit-note" class="audit-note" rows="3"
+              placeholder="mechanism: what is the estimator actually doing here?"></textarea>
+            <div class="bookmark-actions">
+              <button id="btn-audit-prev" class="ghost" title="Previous item ([)">‹ Prev</button>
+              <button id="btn-audit-save" class="ghost" title="Save verdict">✓ Save</button>
+              <button id="btn-audit-next" class="ghost" title="Next item (])">Next ›</button>
+            </div>
+          </div>
+          <ul id="audit-list" class="bookmark-list"></ul>
+        </section>
+      </aside>
+
+      <section id="stage">
+        <div id="toolbar" class="toolbar">
+          <div id="mode-tabs" class="mode-tabs" role="tablist">
+            <button data-mode="compare" class="active">Compare <kbd>1</kbd></button>
+            <button data-mode="slider">Slider <kbd>2</kbd></button>
+            <button data-mode="grid">Grid <kbd>3</kbd></button>
+            <button data-mode="diff">Diff <kbd>4</kbd></button>
+            <button data-mode="capturestrip">Strip <kbd>5</kbd></button>
+          </div>
+          <div id="layer-bar" class="layer-bar" hidden>
+            <span class="layer-label">layer</span>
+            <div id="layer-tabs" class="layer-tabs" role="tablist"></div>
+            <span id="layer-score" class="layer-score"></span>
+          </div>
+        </div>
+
+        <div id="viewport-host" class="viewport-host">
+          <canvas id="canvas-a"></canvas>
+          <canvas id="canvas-b"></canvas>
+          <div id="slider-line" class="slider-line" hidden>
+            <div class="slider-handle"></div>
+          </div>
+          <div id="grid-overlay" class="grid-overlay" hidden></div>
+          <div id="strip-overlay" class="strip-overlay" hidden></div>
+          <div id="diff-overlay" class="diff-overlay" hidden>
+            <img id="diff-img" alt="diff" />
+            <div class="diff-controls">
+              <label>clip percentile
+                <input id="diff-clip" type="range" min="50" max="100" step="1" value="99" />
+                <span id="diff-clip-val">99</span>
+              </label>
+              <div id="diff-stats" class="diff-stats"></div>
+            </div>
+          </div>
+          <div id="loupe" class="loupe" hidden></div>
+          <div id="viewport-hint" class="viewport-hint">
+            <span>scroll: zoom · drag: pan · R: reset · ↑↓ presets · ←→ scenes</span>
+          </div>
+          <div id="viewport-tag" class="viewport-tag"></div>
+        </div>
+
+        <footer id="metadata">
+          <div class="meta-row">
+            <span id="md-preset" class="md-preset">-</span>
+            <span id="md-category" class="md-badge cat">-</span>
+            <span id="md-intensity" class="md-badge int">-</span>
+            <span id="md-band" class="md-badge band">-</span>
+            <span id="md-sanity" class="md-badge sanity" hidden></span>
+            <span id="md-scenetype" class="md-badge scenetype" title="scene type (drives the default lens)" hidden></span>
+            <span id="md-kind" class="md-badge kind" title="pair kind" hidden></span>
+            <span id="md-role" class="md-badge role" title="provenance role" hidden></span>
+            <span id="md-gt" class="md-badge gtflag" title="carries ground-truth geometry" hidden>GT</span>
+            <span id="md-polarity" class="md-badge polarity" title="control polarity" hidden></span>
+            <span id="md-regen" class="md-badge regen" title="flagged for regeneration (D)" hidden>⚑ regen</span>
+            <span class="grow"></span>
+            <span id="md-pair" class="md-mono"></span>
+          </div>
+          <div class="meta-row prompt">
+            <span class="md-label">prompt</span>
+            <span id="md-prompt" class="md-prompt">-</span>
+          </div>
+          <div class="meta-row dims">
+            <span class="md-label">dims</span>
+            <span id="md-dims">-</span>
+            <span class="md-label">provider</span>
+            <span id="md-provider" class="md-mono">-</span>
+            <span class="md-label">license</span>
+            <span id="md-license" class="md-mono">-</span>
+          </div>
+        </footer>
+
+        <section id="metrics-dock" class="metrics-dock">
+          <div id="dock-resize" class="dock-resize" title="Drag to resize the metrics dock"></div>
+          <div class="dock-header">
+            <span class="dock-title">metrics</span>
+            <span id="dock-fid" class="dock-fid" title="Clean-FID: distribution distance between the input set and the output set (run-level)">FID -</span>
+            <span id="dock-summary" class="dock-summary"></span>
+            <span class="grow"></span>
+            <div id="dock-tabs" class="dock-tabs" role="tablist">
+              <button data-view="scatter" class="active" title="Appearance change vs geometry inconsistency, the thesis view">Scatter <kbd>G</kbd></button>
+              <button data-view="expect" title="Measured geometry vs each preset's expected band">Expectation <kbd>X</kbd></button>
+              <button data-view="matrix" title="Dense presets × metrics heatmap">Matrix <kbd>H</kbd></button>
+              <button data-view="inspect" title="Per-cell deep read + diff distribution">Inspect <kbd>I</kbd></button>
+            </div>
+            <button id="dock-collapse" class="ghost dock-collapse" title="Collapse / expand metrics dock (M)">⌄</button>
+          </div>
+          <div id="dock-body" class="dock-body">
+            <div id="metrics-empty" class="metrics-empty" hidden>
+              No scores yet. Run <code>gconbench-eval --out runs/&lt;id&gt;/eval.csv</code>, then relaunch.
+            </div>
+            <div id="view-scatter" class="dock-view"></div>
+            <div id="view-expect" class="dock-view" hidden></div>
+            <div id="view-matrix" class="dock-view" hidden></div>
+            <div id="view-inspect" class="dock-view" hidden></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="help-overlay" class="help-overlay" hidden>
+      <div class="help-card">
+        <h3>Keyboard</h3>
+        <table>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>previous / next scene</td></tr>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>previous / next preset</td></tr>
+          <tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td>compare · slider · grid · diff · strip</td></tr>
+          <tr><td><kbd>G</kbd> <kbd>X</kbd> <kbd>H</kbd> <kbd>I</kbd></td><td>metrics dock: scatter · expectation · matrix · inspect</td></tr>
+          <tr><td><kbd>M</kbd></td><td>collapse / expand metrics dock</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>slider 0 / 50 / 100 %</td></tr>
+          <tr><td><kbd>R</kbd></td><td>reset zoom / pan</td></tr>
+          <tr><td><kbd>F</kbd></td><td>fullscreen viewport</td></tr>
+          <tr><td><kbd>Z</kbd> hold</td><td>magnifier loupe</td></tr>
+          <tr><td><kbd>B</kbd></td><td>bookmark current view</td></tr>
+          <tr><td><kbd>D</kbd></td><td>flag / unflag cell for regeneration</td></tr>
+          <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>previous / next Audit B queue item</td></tr>
+          <tr><td><kbd>?</kbd></td><td>this help</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>close help / exit fullscreen</td></tr>
+        </table>
+        <p class="help-foot">Pan and zoom stay <strong>locked across presets</strong>. Zoom in on an edge, then use the arrow keys to inspect it across edits.</p>
+        <p class="help-foot">the <strong>metrics dock</strong> (bottom) reads each generation four ways: <strong>Scatter</strong> plots appearance change against geometry inconsistency, so a "preserved" edit lands bottom-right; <strong>Expectation</strong> checks measured geometry against each preset's expected band; <strong>Matrix</strong> is the dense presets × metrics heatmap; <strong>Inspect</strong> is the per-cell deep read with the diff distribution. Click a metric anywhere to jump the viewport to its <strong>layer</strong> map (depth, edges, lines). Run <code>gconbench-eval</code> for scores and <code>gconbench-diagnostics</code> for layers.</p>
+        <button id="btn-help-close" class="ghost">Close</button>
+      </div>
+    </div>
+
+    <script type="module" src="/static/viewer.js"></script>
+  </body>
+</html>

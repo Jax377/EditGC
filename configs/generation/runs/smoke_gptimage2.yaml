@@ -1,0 +1,36 @@
+run_id: smoke_gptimage2
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: raw/seed_inputs
+  source_id: user_seed_inputs
+  source_version: v1
+  license: user-supplied
+  glob: "*.png"
+  limit: 5
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: openai_gpt_image_2
+    request_timeout_s: 300
+    default_params:
+      quality: high
+      size: FullHD
+      aspect_ratio: match_input_image
+      background: opaque
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 4
+  per_call_timeout_s: 360
+
+retry:
+  max_attempts: 3
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 1

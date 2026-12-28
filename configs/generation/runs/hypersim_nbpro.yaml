@@ -1,0 +1,34 @@
+run_id: hypersim_test
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: manifest
+  manifest_rel: hypersim_test/inputs.jsonl
+  use_field: input
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: vertex_gemini_nano_banana_pro
+    location: global
+    routing: payg
+    request_timeout_s: 120
+    pt_wait_max_retries: 10
+    pt_wait_cap_s: 30
+    default_params:
+      image_size: "1K"
+      aspect_ratio: match_input_image
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 2
+  per_call_timeout_s: 360
+
+retry:
+  max_attempts: 3
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 1

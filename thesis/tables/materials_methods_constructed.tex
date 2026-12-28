@@ -1,0 +1,24 @@
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Modification & Sizes in the test set & Per edit & Pairs \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Local violations}} \\
+Added & 0.5, 2, 5, 10, 20\,\% of the frame & 2 & 8{,}000 \\
+Removed & 0.5, 2, 5, 10, 20\,\% of the frame & 1 & 4{,}000 \\
+Duplicated & 0.5, 2, 5, 10, 20\,\% of the frame & 1 & 4{,}000 \\
+Moved & 0.5, 2, 5, 10, 20\,\% of the frame; by 2, 8, 32 ref-px & 1 & 4{,}000 \\
+Stretched & 0.5, 2, 5, 10, 20\,\% of the frame; by up to 4, 16 ref-px & 1 & 4{,}000 \\
+Bent & 0.5, 2, 5, 10, 20\,\% of the frame; by up to 4, 16 ref-px & 1 & 4{,}000 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Whole-picture moves}} \\
+Shift & 0.5, 2, 8, 32 ref-px & 1 & 4{,}000 \\
+Zoom & 0.25, 1, 5\,\% & 1 & 4{,}000 \\
+Rotation & 0.25, 1, 3$^\circ$ & 1 & 4{,}000 \\
+Perspective tilt & 0.5, 2, 5$^\circ$ & 1 & 4{,}000 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Content only}} \\
+Lighting, colour or texture & -- & 3 & 12{,}000 \\
+\midrule
+Total & & 14 & 56{,}000 \\
+\bottomrule
+\end{tabular}

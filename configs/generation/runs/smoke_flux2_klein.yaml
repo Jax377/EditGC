@@ -1,0 +1,41 @@
+run_id: smoke_flux2_klein
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: raw/seed_inputs
+  source_id: user_seed_inputs
+  source_version: v1
+  license: user-supplied
+  glob: "*.png"
+  limit: 2
+
+presets_dir: configs/generation/prompts
+
+preset_filter:
+  names:
+    - pre_hue_rotate_extreme
+    - chg_barrel_distort_med
+
+providers:
+  - id: flux2_klein_4b
+    request_timeout_s: 600
+    default_params:
+      num_inference_steps: 28
+      guidance_scale: 4.0
+      seed: 0
+      offload: model
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 1
+  per_call_timeout_s: 600
+
+retry:
+  max_attempts: 1
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 0

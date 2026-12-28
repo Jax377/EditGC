@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Editor comparison} & Scorer test \\
+\cmidrule(lr){4-6}\cmidrule(l){7-7}
+Editor & Developer & Run as & Hypersim & HoliCity & Multi-Ill. & HoliCity II \\
+\midrule
+Nano Banana Pro & Google \cite{googledeepmind_gemini3proimage_2025} & service & 1{,}848 & 1{,}800 & 96 & 800 \\
+GPT Image 2 & OpenAI \cite{openai_images20_2026} & service & 1{,}848 & 1{,}800 & 96 & -- \\
+FLUX.2 klein 4B & Black Forest Labs \cite{bfl_flux2klein_2026} & local & 1{,}848 & 1{,}800 & 96 & 800 \\
+FLUX.2 dev & Black Forest Labs \cite{bfl_flux2_2025} & local$^{\ast}$ & 1{,}848 & 1{,}800 & 96 & -- \\
+Qwen-Image-Edit & Alibaba \cite{wu_qwen_2025} & local$^{\ast}$ & 1{,}848 & 1{,}800 & 96 & -- \\
+InstructPix2Pix & Brooks et al. \cite{brooks_instructpix2pix_2022} & local & 1{,}848 & 1{,}800 & 96 & 800 \\
+OmniGen2 & BAAI \cite{wu_omnigen2_2025} & local & 1{,}848 & 1{,}800 & 96 & -- \\
+\midrule
+GPT Image 2.5 & OpenAI \cite{openai_images25_2026} & service & -- & -- & -- & 800 \\
+Nano Banana 2.1 & Google \cite{googledeepmind_nanobanana21_2026} & service & -- & -- & -- & 800 \\
+\midrule
+Edits in the set & & & 12{,}936 & 12{,}600 & 672 & 4{,}000 \\
+\bottomrule
+\end{tabular}

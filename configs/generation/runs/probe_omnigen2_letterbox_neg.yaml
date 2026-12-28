@@ -1,0 +1,41 @@
+run_id: probe_omnigen2_lb_neg
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: multilum/train
+  source_id: multilum
+  source_version: v1
+  license: "CC-BY"
+  glob: "dir_0_mip2.jpg"
+  limit: 8
+
+presets_dir: configs/generation/prompts
+preset_filter:
+  names:
+    - chg_persp_exaggerate
+    - pre_relight_low_sun_hard
+
+providers:
+  - id: omnigen2
+    request_timeout_s: 1800
+    default_params:
+      num_inference_steps: 28
+      text_guidance_scale: 5.0
+      image_guidance_scale: 2.0
+      worker_timeout_s: 1800
+      negative_prompt: "letterbox, black bars, widescreen bars, film border, cinematic crop, movie still, matte bars"
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 1
+  per_call_timeout_s: 2000
+
+retry:
+  max_attempts: 1
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 0

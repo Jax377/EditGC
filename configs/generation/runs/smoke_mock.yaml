@@ -1,0 +1,29 @@
+run_id: smoke_mock
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: raw/seed_inputs
+  source_id: user_seed_inputs
+  source_version: v1
+  license: user-supplied
+  glob: "*.png"
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: mock_deterministic
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 4
+  per_call_timeout_s: 30
+
+retry:
+  max_attempts: 2
+  base_ms: 100
+  cap_ms: 500
+  runner_requeue_attempts: 1

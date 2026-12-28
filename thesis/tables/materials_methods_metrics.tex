@@ -1,0 +1,20 @@
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.36\textwidth}ll@{}}
+\toprule
+Metric & Compared between input and output & Better & Role \\
+\midrule
+Depth Anything V2 \cite{yang_depth_2024a} & depth maps, error after fitting scale and shift & lower & geometry \\
+Metric3D v2 \cite{hu_metric3dv2_2024} & surface normals, mean angle between them & lower & geometry \\
+PiDiNet \cite{su_pixel_2021} & edge maps, mean absolute difference & lower & geometry \\
+Perspective Fields \cite{jin_perspective_2023} & up direction and latitude per pixel, mean of both errors & lower & geometry \\
+GeoCalib \cite{veicht_geocalib_2024} & field of view, roll and pitch of the camera & lower & geometry \\
+NeurVPS \cite{zhou_neurvps_2019} & vanishing points, mean angle between them & lower & geometry \\
+MEt3R \cite{asim_met3r_2025} & features, one image projected into the other & lower & geometry \\
+Structure distance \cite{tumanyan_splicing_2022,ju_direct_2023} & self-similarity of DINOv2 \cite{oquab_dinov2_2023} features & lower & geometry \\
+RoMa \cite{edstedt_roma_2024} & median displacement of confident matches & lower & geometry \\
+\addlinespace
+SSIM \cite{wang_image_2004} & structural similarity of the pixel values & higher & content \\
+LPIPS \cite{zhang_unreasonable_2018} & distance of deep image features & lower & content \\
+DreamSim \cite{fu_dreamsim_2023} & learned perceptual distance & lower & content \\
+CLIP \cite{radford_learning_2021} & cosine similarity of the image embeddings & higher & content \\
+\bottomrule
+\end{tabular}

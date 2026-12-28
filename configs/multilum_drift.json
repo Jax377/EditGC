@@ -1,0 +1,653 @@
+{
+ "_doc": "Measured camera drift of the multilum train scenes excluded by audit item G5. Written by scripts/gt_audit/multilum_drift_fit.py; read by scripts/training/multilum_drift.py. offsets_px: native px of dir_*_mip2.jpg, where the illumination's content sits relative to the first fitted one. Only scenes with verdict relabel are trained on; the rule is in the tool's docstring.",
+ "date": "2026-10-15",
+ "rule": {
+  "cv_p95_max_px": 0.35,
+  "cv_max_max_px": 0.75,
+  "two_mode_max_frac": 0.02,
+  "min_illums": 10
+ },
+ "scenes": {
+  "elm_basebath3": {
+   "verdict": "relabel",
+   "rule_verdict": "relabel",
+   "replaces_exclusion": "Camera drift 4.3 px (global monotone) breaks the zero-motion label; audit item G5.",
+   "native_wh": [
+    1500,
+    1000
+   ],
+   "validation": {
+    "n_illums": 25,
+    "n_fitted": 25,
+    "n_pairs": 300,
+    "n_reliable": 299,
+    "cv_n": 299,
+    "cv_skipped": 0,
+    "cv_median_px": 0.03292366911307989,
+    "cv_p95_px": 0.1094692018726528,
+    "cv_max_px": 0.26065015743895015,
+    "two_mode_pairs": 0,
+    "two_mode_frac": 0.0,
+    "max_offset_px": 4.256332444394175,
+    "V1": true,
+    "V2": true,
+    "V3": true
+   },
+   "offsets_px": {
+    "dir_0_mip2.jpg": [
+     0.0,
+     0.0
+    ],
+    "dir_1_mip2.jpg": [
+     -0.1487,
+     -0.1034
+    ],
+    "dir_2_mip2.jpg": [
+     -0.3959,
+     -0.3343
+    ],
+    "dir_3_mip2.jpg": [
+     -0.4054,
+     -0.4042
+    ],
+    "dir_4_mip2.jpg": [
+     -0.7317,
+     -0.4307
+    ],
+    "dir_5_mip2.jpg": [
+     -0.9537,
+     -0.6667
+    ],
+    "dir_6_mip2.jpg": [
+     -1.1402,
+     -0.5791
+    ],
+    "dir_7_mip2.jpg": [
+     -1.3666,
+     -0.7089
+    ],
+    "dir_8_mip2.jpg": [
+     -1.4596,
+     -0.68
+    ],
+    "dir_9_mip2.jpg": [
+     -1.5734,
+     -0.7851
+    ],
+    "dir_10_mip2.jpg": [
+     -1.7018,
+     -0.7474
+    ],
+    "dir_11_mip2.jpg": [
+     -1.9025,
+     -0.9006
+    ],
+    "dir_12_mip2.jpg": [
+     -1.9861,
+     -1.0136
+    ],
+    "dir_13_mip2.jpg": [
+     -2.1745,
+     -1.2402
+    ],
+    "dir_14_mip2.jpg": [
+     -2.2756,
+     -1.1756
+    ],
+    "dir_15_mip2.jpg": [
+     -2.386,
+     -1.2853
+    ],
+    "dir_16_mip2.jpg": [
+     -2.5847,
+     -1.4511
+    ],
+    "dir_17_mip2.jpg": [
+     -2.6722,
+     -1.4102
+    ],
+    "dir_18_mip2.jpg": [
+     -2.8162,
+     -1.3695
+    ],
+    "dir_19_mip2.jpg": [
+     -2.9577,
+     -1.5005
+    ],
+    "dir_20_mip2.jpg": [
+     -3.1455,
+     -1.6498
+    ],
+    "dir_21_mip2.jpg": [
+     -3.3501,
+     -1.7682
+    ],
+    "dir_22_mip2.jpg": [
+     -3.4162,
+     -1.7893
+    ],
+    "dir_23_mip2.jpg": [
+     -3.6374,
+     -1.7641
+    ],
+    "dir_24_mip2.jpg": [
+     -3.7813,
+     -1.9541
+    ]
+   }
+  },
+  "elm_storage21": {
+   "verdict": "exclude",
+   "rule_verdict": "exclude",
+   "replaces_exclusion": "Local motion 3.2 px between illuminations breaks the zero-motion label; audit item G5.",
+   "native_wh": [
+    1500,
+    1000
+   ],
+   "validation": {
+    "n_illums": 25,
+    "n_fitted": 25,
+    "n_pairs": 300,
+    "n_reliable": 286,
+    "cv_n": 286,
+    "cv_skipped": 0,
+    "cv_median_px": 0.19252547437236683,
+    "cv_p95_px": 1.0502776099372018,
+    "cv_max_px": 1.9219745580664402,
+    "two_mode_pairs": 38,
+    "two_mode_frac": 0.13286713286713286,
+    "max_offset_px": 2.249341544026753,
+    "V1": false,
+    "V2": false,
+    "V3": true
+   },
+   "offsets_px": {
+    "dir_0_mip2.jpg": [
+     0.0,
+     0.0
+    ],
+    "dir_1_mip2.jpg": [
+     0.3189,
+     0.3327
+    ],
+    "dir_2_mip2.jpg": [
+     0.1687,
+     0.1345
+    ],
+    "dir_3_mip2.jpg": [
+     0.4333,
+     0.3734
+    ],
+    "dir_4_mip2.jpg": [
+     0.3361,
+     0.3662
+    ],
+    "dir_5_mip2.jpg": [
+     0.4032,
+     0.3845
+    ],
+    "dir_6_mip2.jpg": [
+     0.5396,
+     0.7853
+    ],
+    "dir_7_mip2.jpg": [
+     0.3353,
+     0.7511
+    ],
+    "dir_8_mip2.jpg": [
+     0.3673,
+     0.7987
+    ],
+    "dir_9_mip2.jpg": [
+     0.4751,
+     0.8768
+    ],
+    "dir_10_mip2.jpg": [
+     0.4697,
+     1.0888
+    ],
+    "dir_11_mip2.jpg": [
+     0.4475,
+     1.1612
+    ],
+    "dir_12_mip2.jpg": [
+     0.5552,
+     1.1605
+    ],
+    "dir_13_mip2.jpg": [
+     0.4962,
+     0.9602
+    ],
+    "dir_14_mip2.jpg": [
+     0.6569,
+     1.3167
+    ],
+    "dir_15_mip2.jpg": [
+     0.7492,
+     1.3471
+    ],
+    "dir_16_mip2.jpg": [
+     0.7457,
+     1.3247
+    ],
+    "dir_17_mip2.jpg": [
+     0.6841,
+     1.3443
+    ],
+    "dir_18_mip2.jpg": [
+     0.6583,
+     1.5011
+    ],
+    "dir_19_mip2.jpg": [
+     0.7105,
+     1.4764
+    ],
+    "dir_20_mip2.jpg": [
+     0.79,
+     1.5195
+    ],
+    "dir_21_mip2.jpg": [
+     0.6714,
+     1.3353
+    ],
+    "dir_22_mip2.jpg": [
+     0.7858,
+     1.7794
+    ],
+    "dir_23_mip2.jpg": [
+     0.4385,
+     1.4439
+    ],
+    "dir_24_mip2.jpg": [
+     0.9454,
+     2.041
+    ]
+   }
+  },
+  "elm_storage27": {
+   "verdict": "exclude",
+   "rule_verdict": "exclude",
+   "replaces_exclusion": "Camera drift 4.3 px (global monotone) breaks the zero-motion label; audit item G5 drops the 5 scenes drifting >= 2 px from mm_train.",
+   "native_wh": [
+    1500,
+    1000
+   ],
+   "validation": {
+    "n_illums": 25,
+    "n_fitted": 25,
+    "n_pairs": 300,
+    "n_reliable": 192,
+    "cv_n": 192,
+    "cv_skipped": 0,
+    "cv_median_px": 0.11537792207439107,
+    "cv_p95_px": 0.5172133902290806,
+    "cv_max_px": 2.6799931307912557,
+    "two_mode_pairs": 3,
+    "two_mode_frac": 0.015625,
+    "max_offset_px": 4.310496055273736,
+    "V1": false,
+    "V2": true,
+    "V3": true
+   },
+   "offsets_px": {
+    "dir_0_mip2.jpg": [
+     0.0,
+     0.0
+    ],
+    "dir_1_mip2.jpg": [
+     0.942,
+     -0.0375
+    ],
+    "dir_2_mip2.jpg": [
+     1.242,
+     -0.3962
+    ],
+    "dir_3_mip2.jpg": [
+     2.0201,
+     -0.0553
+    ],
+    "dir_4_mip2.jpg": [
+     1.709,
+     0.162
+    ],
+    "dir_5_mip2.jpg": [
+     2.3661,
+     0.1296
+    ],
+    "dir_6_mip2.jpg": [
+     2.4823,
+     0.2145
+    ],
+    "dir_7_mip2.jpg": [
+     2.3595,
+     0.2562
+    ],
+    "dir_8_mip2.jpg": [
+     2.5376,
+     0.3072
+    ],
+    "dir_9_mip2.jpg": [
+     2.8912,
+     0.299
+    ],
+    "dir_10_mip2.jpg": [
+     2.9144,
+     0.3448
+    ],
+    "dir_11_mip2.jpg": [
+     2.9301,
+     0.3687
+    ],
+    "dir_12_mip2.jpg": [
+     3.1928,
+     0.3786
+    ],
+    "dir_13_mip2.jpg": [
+     3.3405,
+     0.2288
+    ],
+    "dir_14_mip2.jpg": [
+     3.7538,
+     0.3968
+    ],
+    "dir_15_mip2.jpg": [
+     3.9964,
+     0.4255
+    ],
+    "dir_16_mip2.jpg": [
+     3.9965,
+     0.3108
+    ],
+    "dir_17_mip2.jpg": [
+     4.1891,
+     0.3254
+    ],
+    "dir_18_mip2.jpg": [
+     4.1742,
+     0.3963
+    ],
+    "dir_19_mip2.jpg": [
+     4.2397,
+     0.3909
+    ],
+    "dir_20_mip2.jpg": [
+     4.0834,
+     0.353
+    ],
+    "dir_21_mip2.jpg": [
+     4.2968,
+     0.307
+    ],
+    "dir_22_mip2.jpg": [
+     4.3082,
+     0.1402
+    ],
+    "dir_23_mip2.jpg": [
+     3.9205,
+     0.3417
+    ],
+    "dir_24_mip2.jpg": [
+     4.2256,
+     0.3019
+    ]
+   }
+  },
+  "kingston_storage8": {
+   "verdict": "exclude",
+   "rule_verdict": "relabel",
+   "override": "exclude despite the rule: a static second mode (about 14 % of the matches across the step at illumination 12 stay at 0 px while the rest move 1.8 px) and no registration gain on relit homography items; the 2026-10-11 audit saw local motion",
+   "replaces_exclusion": "Local motion 2.1 px between illuminations breaks the zero-motion label; audit item G5.",
+   "native_wh": [
+    1500,
+    1000
+   ],
+   "validation": {
+    "n_illums": 25,
+    "n_fitted": 25,
+    "n_pairs": 300,
+    "n_reliable": 298,
+    "cv_n": 298,
+    "cv_skipped": 0,
+    "cv_median_px": 0.04886562613668963,
+    "cv_p95_px": 0.2394577975912409,
+    "cv_max_px": 0.303432602361419,
+    "two_mode_pairs": 4,
+    "two_mode_frac": 0.013422818791946308,
+    "max_offset_px": 2.056241743222712,
+    "V1": true,
+    "V2": true,
+    "V3": true
+   },
+   "offsets_px": {
+    "dir_0_mip2.jpg": [
+     0.0,
+     0.0
+    ],
+    "dir_1_mip2.jpg": [
+     0.1051,
+     0.208
+    ],
+    "dir_2_mip2.jpg": [
+     0.0866,
+     0.1144
+    ],
+    "dir_3_mip2.jpg": [
+     0.2349,
+     0.0387
+    ],
+    "dir_4_mip2.jpg": [
+     0.0116,
+     0.3401
+    ],
+    "dir_5_mip2.jpg": [
+     0.0623,
+     0.2053
+    ],
+    "dir_6_mip2.jpg": [
+     0.0771,
+     0.4494
+    ],
+    "dir_7_mip2.jpg": [
+     0.0139,
+     0.4627
+    ],
+    "dir_8_mip2.jpg": [
+     0.033,
+     0.5025
+    ],
+    "dir_9_mip2.jpg": [
+     0.0767,
+     0.4919
+    ],
+    "dir_10_mip2.jpg": [
+     0.056,
+     0.6933
+    ],
+    "dir_11_mip2.jpg": [
+     -0.0432,
+     0.7544
+    ],
+    "dir_12_mip2.jpg": [
+     -0.559,
+     1.3937
+    ],
+    "dir_13_mip2.jpg": [
+     -0.6278,
+     1.3094
+    ],
+    "dir_14_mip2.jpg": [
+     -0.59,
+     1.4061
+    ],
+    "dir_15_mip2.jpg": [
+     -0.5756,
+     1.4714
+    ],
+    "dir_16_mip2.jpg": [
+     -0.5546,
+     1.3524
+    ],
+    "dir_17_mip2.jpg": [
+     -0.557,
+     1.502
+    ],
+    "dir_18_mip2.jpg": [
+     -0.6054,
+     1.7716
+    ],
+    "dir_19_mip2.jpg": [
+     -0.5877,
+     1.6878
+    ],
+    "dir_20_mip2.jpg": [
+     -0.4867,
+     1.5722
+    ],
+    "dir_21_mip2.jpg": [
+     -0.6701,
+     1.7267
+    ],
+    "dir_22_mip2.jpg": [
+     -0.7202,
+     1.8328
+    ],
+    "dir_23_mip2.jpg": [
+     -0.7173,
+     1.9271
+    ],
+    "dir_24_mip2.jpg": [
+     -0.619,
+     1.7863
+    ]
+   }
+  },
+  "willow_atrium3": {
+   "verdict": "relabel",
+   "rule_verdict": "relabel",
+   "replaces_exclusion": "Camera drift 4.2 px (global monotone) breaks the zero-motion label; audit item G5.",
+   "native_wh": [
+    1500,
+    1000
+   ],
+   "validation": {
+    "n_illums": 25,
+    "n_fitted": 25,
+    "n_pairs": 300,
+    "n_reliable": 300,
+    "cv_n": 300,
+    "cv_skipped": 0,
+    "cv_median_px": 0.038311595058812944,
+    "cv_p95_px": 0.08192580815553531,
+    "cv_max_px": 0.22839260717091844,
+    "two_mode_pairs": 0,
+    "two_mode_frac": 0.0,
+    "max_offset_px": 4.288419626341289,
+    "V1": true,
+    "V2": true,
+    "V3": true
+   },
+   "offsets_px": {
+    "dir_0_mip2.jpg": [
+     0.0,
+     0.0
+    ],
+    "dir_1_mip2.jpg": [
+     -0.5225,
+     -0.2251
+    ],
+    "dir_2_mip2.jpg": [
+     -0.5,
+     -0.6713
+    ],
+    "dir_3_mip2.jpg": [
+     -0.8476,
+     -0.5999
+    ],
+    "dir_4_mip2.jpg": [
+     -1.1593,
+     -0.1551
+    ],
+    "dir_5_mip2.jpg": [
+     -1.2834,
+     -0.5834
+    ],
+    "dir_6_mip2.jpg": [
+     -1.4741,
+     -0.1379
+    ],
+    "dir_7_mip2.jpg": [
+     -1.325,
+     0.097
+    ],
+    "dir_8_mip2.jpg": [
+     -1.5061,
+     0.1397
+    ],
+    "dir_9_mip2.jpg": [
+     -1.7261,
+     -0.0712
+    ],
+    "dir_10_mip2.jpg": [
+     -2.0881,
+     0.2333
+    ],
+    "dir_11_mip2.jpg": [
+     -2.2791,
+     0.3679
+    ],
+    "dir_12_mip2.jpg": [
+     -2.3123,
+     0.2641
+    ],
+    "dir_13_mip2.jpg": [
+     -2.6058,
+     -0.3062
+    ],
+    "dir_14_mip2.jpg": [
+     -2.6331,
+     0.0773
+    ],
+    "dir_15_mip2.jpg": [
+     -2.8307,
+     -0.1787
+    ],
+    "dir_16_mip2.jpg": [
+     -2.9409,
+     -0.2924
+    ],
+    "dir_17_mip2.jpg": [
+     -3.0024,
+     -0.2662
+    ],
+    "dir_18_mip2.jpg": [
+     -3.3213,
+     -0.0705
+    ],
+    "dir_19_mip2.jpg": [
+     -3.4899,
+     -0.2544
+    ],
+    "dir_20_mip2.jpg": [
+     -3.6901,
+     -0.4089
+    ],
+    "dir_21_mip2.jpg": [
+     -3.8295,
+     -0.4713
+    ],
+    "dir_22_mip2.jpg": [
+     -4.0687,
+     -0.5013
+    ],
+    "dir_23_mip2.jpg": [
+     -4.029,
+     0.2365
+    ],
+    "dir_24_mip2.jpg": [
+     -4.2757,
+     -0.3296
+    ]
+   }
+  }
+ }
+}

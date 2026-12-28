@@ -1,0 +1,132 @@
+presets:
+  - name: cal_identity
+    category: calibration
+    prompt_text: identity (severity 0)
+    intensity: low
+    expected_geometric_change_band: none
+    params_override: {family: homography_tilt, severity: 0.0}
+
+  - name: cal_tilt_low
+    category: changing
+    prompt_text: perspective tilt (keystone), low
+    intensity: low
+    expected_geometric_change_band: small
+    params_override: {family: homography_tilt, severity: 0.25}
+  - name: cal_tilt_med
+    category: changing
+    prompt_text: perspective tilt (keystone), medium
+    intensity: medium
+    expected_geometric_change_band: moderate
+    params_override: {family: homography_tilt, severity: 0.5}
+  - name: cal_tilt_high
+    category: changing
+    prompt_text: perspective tilt (keystone), high
+    intensity: high
+    expected_geometric_change_band: large
+    params_override: {family: homography_tilt, severity: 1.0}
+
+  - name: cal_barrel_low
+    category: changing
+    prompt_text: barrel lens distortion, low
+    intensity: low
+    expected_geometric_change_band: small
+    params_override: {family: barrel, severity: 0.25}
+  - name: cal_barrel_med
+    category: changing
+    prompt_text: barrel lens distortion, medium
+    intensity: medium
+    expected_geometric_change_band: moderate
+    params_override: {family: barrel, severity: 0.5}
+  - name: cal_barrel_high
+    category: changing
+    prompt_text: barrel lens distortion, high
+    intensity: high
+    expected_geometric_change_band: large
+    params_override: {family: barrel, severity: 1.0}
+
+  - name: cal_rotate_low
+    category: changing
+    prompt_text: in-plane rotation, low
+    intensity: low
+    expected_geometric_change_band: small
+    params_override: {family: rotate, severity: 0.25}
+  - name: cal_rotate_med
+    category: changing
+    prompt_text: in-plane rotation, medium
+    intensity: medium
+    expected_geometric_change_band: moderate
+    params_override: {family: rotate, severity: 0.5}
+  - name: cal_rotate_high
+    category: changing
+    prompt_text: in-plane rotation, high
+    intensity: high
+    expected_geometric_change_band: large
+    params_override: {family: rotate, severity: 1.0}
+
+  - name: cal_pincushion_med
+    category: changing
+    prompt_text: pincushion lens distortion, medium
+    intensity: medium
+    expected_geometric_change_band: moderate
+    params_override: {family: pincushion, severity: 0.5}
+  - name: cal_shear_med
+    category: changing
+    prompt_text: horizontal shear, medium
+    intensity: medium
+    expected_geometric_change_band: moderate
+    params_override: {family: shear, severity: 0.5}
+  - name: cal_zoom_med
+    category: changing
+    prompt_text: scale / zoom, medium
+    intensity: medium
+    expected_geometric_change_band: moderate
+    params_override: {family: scale_zoom, severity: 0.5}
+  - name: cal_swirl_med
+    category: changing
+    prompt_text: local swirl (non-rigid), medium
+    intensity: medium
+    expected_geometric_change_band: moderate
+    params_override: {family: swirl, severity: 0.5}
+
+  - name: cal_brightness_med
+    category: preserving
+    prompt_text: brightness shift, medium
+    intensity: medium
+    expected_geometric_change_band: none
+    params_override: {family: brightness, severity: 0.5}
+  - name: cal_contrast_med
+    category: preserving
+    prompt_text: contrast shift, medium
+    intensity: medium
+    expected_geometric_change_band: none
+    params_override: {family: contrast, severity: 0.5}
+  - name: cal_gamma_med
+    category: preserving
+    prompt_text: gamma shift, medium
+    intensity: medium
+    expected_geometric_change_band: none
+    params_override: {family: gamma, severity: 0.5}
+  - name: cal_hue_med
+    category: preserving
+    prompt_text: hue shift, medium
+    intensity: medium
+    expected_geometric_change_band: none
+    params_override: {family: hue, severity: 0.5}
+  - name: cal_saturation_med
+    category: preserving
+    prompt_text: saturation shift, medium
+    intensity: medium
+    expected_geometric_change_band: none
+    params_override: {family: saturation, severity: 0.5}
+  - name: cal_grayscale_high
+    category: preserving
+    prompt_text: desaturate toward grayscale, high
+    intensity: high
+    expected_geometric_change_band: none
+    params_override: {family: grayscale, severity: 0.9}
+  - name: cal_noise_med
+    category: preserving
+    prompt_text: gaussian noise, medium
+    intensity: medium
+    expected_geometric_change_band: none
+    params_override: {family: gauss_noise, severity: 0.5}

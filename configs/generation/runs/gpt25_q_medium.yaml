@@ -1,0 +1,32 @@
+run_id: gpt25_q_medium
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: manifest
+  manifest_rel: gpt25_quality_test/inputs.jsonl
+  use_field: input
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: openai_gpt_image_2_5_flare
+    request_timeout_s: 300
+    default_params:
+      quality: medium
+      size: FullHD
+      aspect_ratio: match_input_image
+      background: opaque
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 4
+  per_call_timeout_s: 360
+
+retry:
+  max_attempts: 3
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 1

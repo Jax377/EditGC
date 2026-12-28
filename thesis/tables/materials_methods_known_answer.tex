@@ -1,0 +1,15 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Pairs} \\
+\cmidrule(l){4-5}
+Dataset & Image pairs & Target (px) & Tuning & Test \\
+\midrule
+Hypersim \cite{roberts_hypersim_2021} & Camera ladder & 0, 0.5 to 160 & 693 & 721 \\
+ & Content only & 0 & 146 & 154 \\
+ & Ladder with changed content & 0, 0.5 to 160 & -- & 1{,}442 \\
+\addlinespace[3pt]
+HoliCity \cite{zhou_holicity_2020} & Camera ladder & 0, 0.5 to 160 & -- & 1{,}884 \\
+ScanNet++ \cite{yeshwanth_scannet_2023} & Two photographs & 0, 20 to 320 & 735 & 591 \\
+Multi-Illumination \cite{murmann_dataset_2019} & Relighting & 0 & 192 & 720 \\
+\bottomrule
+\end{tabular*}

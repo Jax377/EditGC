@@ -1,0 +1,23 @@
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+ & & & \multicolumn{3}{c}{After fine-tuning} & \multicolumn{1}{c}{Chosen run} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-7}
+Quantity & Pairs & Before & Chosen & Run 2 & Run 3 & Change [95\,\% CI] \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{ScanNet++ test scenes} \cite{yeshwanth_scannet_2023}} \\
+Zero step $\downarrow$ & 152 & 0.028 & 0.018$^{\mathrm{b}}$ & 0.018$^{\mathrm{b}}$ & 0.017$^{\mathrm{b}}$ & $-$0.010 [$-$0.011, $-$0.009] \\
+Rank correlation $\uparrow$ & 291 & 0.9790 & 0.9791 & 0.9792 & 0.9791 & $+$0.0001 [$-$0.0005, $+$0.0012] \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Multi-Illumination relights, test scenes} \cite{murmann_dataset_2019}} \\
+Floor $\downarrow$ & 720 & 0.179 & 0.122$^{\mathrm{b}}$ & 0.122$^{\mathrm{b}}$ & 0.123$^{\mathrm{b}}$ & $-$0.057 [$-$0.066, $-$0.052] \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Hypersim content-only pairs, test scenes}} \\
+Floor, reflectance $\downarrow$ & 77 & 0.153 & 0.089$^{\mathrm{b}}$ & 0.092$^{\mathrm{b}}$ & 0.089$^{\mathrm{b}}$ & $-$0.064 [$-$0.093, $-$0.044] \\
+Floor, illumination $\downarrow$ & 77 & 0.033 & 0.021$^{\mathrm{b}}$ & 0.021$^{\mathrm{b}}$ & 0.021$^{\mathrm{b}}$ & $-$0.012 [$-$0.013, $-$0.010] \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Hypersim camera ladder, test scenes}} \\
+Zero step $\downarrow$ & 61 & 0.029 & 0.018$^{\mathrm{b}}$ & 0.018$^{\mathrm{b}}$ & 0.018$^{\mathrm{b}}$ & $-$0.011 [$-$0.013, $-$0.009] \\
+Rank correlation $\uparrow$ & 430 & 0.9930 & 0.9926$^{\mathrm{w}}$ & 0.9927$^{\mathrm{w}}$ & 0.9926$^{\mathrm{w}}$ & $-$0.0003 [$-$0.00061, $-$0.00005] \\
+\bottomrule
+\end{tabular}

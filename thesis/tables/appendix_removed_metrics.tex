@@ -1,0 +1,21 @@
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Metric & What the metric compares & Reason for exclusion \\
+\midrule
+Metric3D v2, depth \cite{hu_metric3dv2_2024} & depth maps after fitting a scale and a shift & We use Depth Anything V2 \cite{yang_depth_2024a} to compare depth maps. \\
+\addlinespace[3pt]
+Marigold \cite{ke_repurposing_2024} & depth maps after fitting a scale and a shift & We use Depth Anything V2 \cite{yang_depth_2024a} to compare depth maps. \\
+\addlinespace[3pt]
+DeepLSD \cite{pautrat_deeplsd_2023} & distance from each pixel to the nearest line & We use PiDiNet \cite{su_pixel_2021} to compare edges. Its scores and those of DeepLSD are strongly correlated across the camera movements. \\
+\addlinespace[3pt]
+DISTS \cite{ding_image_2021} & structure and texture in the feature maps of a neural network & We use LPIPS \cite{zhang_unreasonable_2018} to compare the appearance of the images using features of a neural network. \\
+\midrule
+Semantic layout (SegFormer \cite{xie_segformer_2021}) & overlap of the regions assigned to each class & The median score stays at or below the cutoff at every step. \\
+\addlinespace[3pt]
+Object layout (RT-DETR \cite{zhao_detrs_2024}) & positions of matched objects and the share of objects that appear or disappear & The median score stays at or below the cutoff at every step. A small change in confidence can cause an object to disappear from the detections. \\
+\addlinespace[3pt]
+Spatial relations (RT-DETR \cite{zhao_detrs_2024}) & relative positions of pairs of detected objects & The median score stays at or below the cutoff at every step. The score is undefined with fewer than two matched objects. \\
+\addlinespace[3pt]
+Line convergence, after \cite{sarkar_shadows_2024} & how closely lines converge within each image & The positions of the vanishing points can change in a rotation even if the lines still converge there. \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,34 @@
+From ad19bebef2de5cbd1c8190d5794fb7fc6ee5d9fa Mon Sep 17 00:00:00 2001
+From: Jacob Piazolo <152792381+Jax377@users.noreply.github.com>
+Date: Thu, 15 Oct 2026 00:56:02 +0200
+Subject: [PATCH] GeoWarp: RobustLosses passes its depth_interpolation_mode to
+ get_gt_warp
+
+Upstream stores the constructor's depth_interpolation_mode but never hands it to
+get_gt_warp, so every label read depth bilinearly. We
+measured the nearest read against a native reference (runs/gt_audit/loss_read in
+the gconbench repo) and adopted it; a caller that passes "bilinear" (the default)
+gets the labels it got before, bit for bit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ romatch/losses/robust_loss.py | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/romatch/losses/robust_loss.py b/romatch/losses/robust_loss.py
+index 5df394b..eee862f 100644
+--- a/romatch/losses/robust_loss.py
++++ b/romatch/losses/robust_loss.py
+@@ -129,6 +129,9 @@ class RobustLosses(nn.Module):
+             batch["T_1to2"],
+             batch["K1"],
+             batch["K2"],
++            # GeoWarp: the stored read mode; upstream never passed it, so every
++            # label read depth bilinearly whatever the constructor was given
++            depth_interpolation_mode=self.depth_interpolation_mode,
+             H=h,
+             W=w,
+         )
+-- 
+2.47.1.windows.1
+

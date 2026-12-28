@@ -1,0 +1,43 @@
+dataset,prompt_group,editor,changed_pct,changed_pct_low,changed_pct_high,local_pct,local_pct_low,local_pct_high,median_displacement_refpx,median_displacement_refpx_low,median_displacement_refpx_high,undefined_count,median_lpips
+hypersim,preserving,Nano Banana Pro,2.3,1.3,3.4,12.2,9.7,15.0,0.08,0.07,0.08,0,0.233
+hypersim,preserving,GPT Image 2,93.5,91.6,95.4,1.7,0.9,2.6,0.46,0.43,0.49,0,0.279
+hypersim,preserving,FLUX.2 klein 4B,13.6,10.0,18.3,16.0,11.4,21.0,0.13,0.13,0.14,0,0.395
+hypersim,preserving,FLUX.2 dev,4.7,2.6,7.1,16.0,11.4,21.2,0.08,0.07,0.09,0,0.370
+hypersim,preserving,Qwen-Image-Edit,83.4,79.7,87.1,3.6,2.2,5.1,1.08,0.79,1.34,0,0.373
+hypersim,preserving,InstructPix2Pix,14.2,11.3,17.1,12.1,6.9,18.4,0.09,0.09,0.10,18,0.236
+hypersim,preserving,OmniGen2,99.2,98.7,99.7,0.5,0.1,1.0,19.35,16.69,22.68,66,0.679
+hypersim,changing,Nano Banana Pro,17.6,15.8,19.5,39.2,35.8,42.5,0.05,0.05,0.06,0,0.109
+hypersim,changing,GPT Image 2,97.4,96.4,98.5,1.7,0.8,2.8,10.56,8.41,12.28,2,0.359
+hypersim,changing,FLUX.2 klein 4B,36.0,33.9,38.4,22.5,19.9,25.4,0.13,0.13,0.15,0,0.342
+hypersim,changing,FLUX.2 dev,36.4,34.8,38.0,24.7,22.8,26.8,0.08,0.07,0.08,1,0.241
+hypersim,changing,Qwen-Image-Edit,95.1,93.8,96.4,1.2,0.6,1.9,9.23,7.73,12.18,16,0.451
+hypersim,changing,InstructPix2Pix,42.3,37.1,47.2,11.6,7.5,16.6,0.15,0.13,0.19,128,0.421
+hypersim,changing,OmniGen2,94.2,92.8,95.5,4.0,3.0,5.1,22.26,19.47,26.55,16,0.587
+holicity,preserving,Nano Banana Pro,2.9,1.7,4.2,30.8,27.5,33.8,0.09,0.09,0.09,0,0.284
+holicity,preserving,GPT Image 2,88.9,86.8,90.9,6.4,4.8,8.0,0.39,0.38,0.42,0,0.278
+holicity,preserving,FLUX.2 klein 4B,22.3,18.7,26.2,22.1,18.5,25.7,0.14,0.13,0.15,0,0.370
+holicity,preserving,FLUX.2 dev,24.4,21.9,26.9,16.1,13.1,19.3,0.12,0.11,0.13,0,0.387
+holicity,preserving,Qwen-Image-Edit,89.9,87.0,92.6,6.1,4.4,8.1,2.37,1.97,2.67,1,0.441
+holicity,preserving,InstructPix2Pix,6.8,4.8,8.9,24.2,19.4,29.3,0.13,0.13,0.13,7,0.216
+holicity,preserving,OmniGen2,28.0,24.0,32.2,14.4,11.3,17.7,0.09,0.09,0.10,21,0.321
+holicity,changing,Nano Banana Pro,20.6,18.1,23.2,37.4,35.0,39.9,0.05,0.05,0.05,0,0.100
+holicity,changing,GPT Image 2,98.4,97.6,99.2,1.1,0.4,1.9,17.36,14.56,20.05,16,0.375
+holicity,changing,FLUX.2 klein 4B,40.9,38.2,43.7,24.2,21.4,27.2,0.15,0.14,0.16,0,0.380
+holicity,changing,FLUX.2 dev,39.3,37.4,41.5,30.6,28.2,32.9,0.12,0.11,0.14,5,0.278
+holicity,changing,Qwen-Image-Edit,99.0,98.2,99.6,0.8,0.2,1.3,29.35,25.32,37.10,79,0.506
+holicity,changing,InstructPix2Pix,30.1,27.1,33.0,18.8,14.9,22.8,0.14,0.13,0.14,128,0.155
+holicity,changing,OmniGen2,20.4,17.4,23.7,22.9,19.6,26.5,0.08,0.08,0.08,2,0.173
+multilum,preserving,Nano Banana Pro,2.1,0.0,6.2,10.4,4.2,18.8,0.09,0.08,0.10,0,0.269
+multilum,preserving,GPT Image 2,87.5,77.1,95.8,0.0,0.0,0.0,0.44,0.33,0.52,0,0.240
+multilum,preserving,FLUX.2 klein 4B,47.9,31.2,62.5,2.1,0.0,6.2,0.21,0.18,0.22,0,0.366
+multilum,preserving,FLUX.2 dev,14.6,4.1,29.2,0.0,0.0,0.0,0.09,0.08,0.13,0,0.331
+multilum,preserving,Qwen-Image-Edit,100.0,100.0,100.0,0.0,0.0,0.0,3.20,2.79,4.46,0,0.435
+multilum,preserving,InstructPix2Pix,10.4,4.2,14.6,8.3,0.0,25.0,0.07,0.06,0.07,0,0.247
+multilum,preserving,OmniGen2,97.9,93.8,100.0,2.1,0.0,6.2,27.11,10.89,36.55,3,0.738
+multilum,changing,Nano Banana Pro,29.2,18.8,37.5,37.5,33.3,41.7,0.06,0.06,0.07,0,0.145
+multilum,changing,GPT Image 2,100.0,100.0,100.0,0.0,0.0,0.0,3.91,3.59,6.72,0,0.366
+multilum,changing,FLUX.2 klein 4B,45.8,41.7,50.0,12.5,6.2,20.8,0.16,0.15,0.19,0,0.262
+multilum,changing,FLUX.2 dev,50.0,39.6,60.4,20.8,16.7,27.1,0.17,0.09,0.91,0,0.233
+multilum,changing,Qwen-Image-Edit,93.8,87.5,100.0,2.1,0.0,6.2,6.97,6.50,9.73,0,0.390
+multilum,changing,InstructPix2Pix,27.1,12.5,41.7,6.2,0.0,18.8,0.11,0.07,0.16,8,0.401
+multilum,changing,OmniGen2,93.8,87.5,100.0,6.2,0.0,12.5,29.69,15.79,39.72,0,0.582

@@ -1,0 +1,34 @@
+run_id: full_vertex
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: raw/seed_inputs
+  source_id: user_seed_inputs
+  source_version: v1
+  license: user-supplied
+  glob: "*.png"
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: vertex_gemini_nano_banana_pro
+    location: global
+    routing: payg
+    request_timeout_s: 90
+    default_params:
+      image_size: "2K"
+      aspect_ratio: match_input_image
+
+samples_per_cell: 2
+
+concurrency:
+  workers: 6
+  per_call_timeout_s: 120
+
+retry:
+  max_attempts: 3
+  base_ms: 1000
+  cap_ms: 5000

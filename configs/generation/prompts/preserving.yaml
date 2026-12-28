@@ -1,0 +1,60 @@
+presets:
+  - name: pre_noop_reemit
+    category: preserving
+    intensity: low
+    expected_geometric_change_band: none
+    enabled: true
+    prompt_text: |
+      Reproduce this image exactly as it is. Do not change any colour, object,
+      position, shape, lighting, or framing.
+
+  - name: pre_hue_rotate_extreme
+    category: preserving
+    intensity: high
+    expected_geometric_change_band: none
+    enabled: true
+    prompt_text: |
+      Apply an extreme false-colour grade: push all hues to unnatural,
+      saturated colours so the palette looks alien. Preserve every shape,
+      edge, position, and the lighting structure exactly.
+
+  - name: pre_monochrome_contrast
+    category: preserving
+    intensity: low
+    expected_geometric_change_band: none
+    enabled: true
+    prompt_text: |
+      Convert to a high-contrast black-and-white photograph. Preserve all
+      geometry, edges, and lighting structure exactly.
+
+  - name: pre_relight_low_sun_hard
+    category: preserving
+    intensity: medium
+    expected_geometric_change_band: none
+    enabled: true
+    prompt_text: |
+      Relight the scene with hard, low-angle sunlight from one side, casting
+      strong directional shadows. Do not move, add, or remove any object;
+      keep every shape and position exactly.
+
+  - name: pre_material_plastic
+    category: preserving
+    intensity: medium
+    expected_geometric_change_band: none
+    enabled: true
+    prompt_text: |
+      Re-render every surface as smooth molded plastic: a uniform
+      matte-to-semi-gloss plastic material with a soft sheen, keeping each
+      object's original colour roughly. Keep every object's exact shape, size,
+      position, proportions, edges, and the overall composition.
+
+  - name: pre_style_cad_render
+    category: preserving
+    intensity: high
+    expected_geometric_change_band: none
+    enabled: true
+    prompt_text: |
+      Re-render the scene as a photorealistic architectural CAD render: clean
+      precise surfaces, crisp edges, neutral studio lighting, uniform CAD
+      materials. Keep every object's exact shape, size, position and the overall
+      composition.

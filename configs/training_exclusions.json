@@ -1,0 +1,2307 @@
+{
+  "_doc": "Scenes excluded from training by the ground-truth audit or by the shared test split. Each date records when the exclusion took effect. Scene IDs are dataset-specific.",
+  "hypersim": [
+    {
+      "scene": "ai_039_010",
+      "reason": "Officially default camera but 83 to 90 % unlabelled pixels with barely overlapping frames; the unlabelled depth fails the cross-frame gate (0.00 vs 0.69 for labelled pixels on frames 24 -> 25) and depth-derived normals are 14 to 30 deg off the rendered ones. Audit A1 flagged it for exclusion from a retrain.",
+      "date": "2026-10-12",
+      "source": "Training data audit, 2026-10-11 audit, A1"
+    },
+    {
+      "scene": "ai_003_001",
+      "reason": "Old training scene (tranche 2) failing the camera-convention check C6: median luminance ZNCC along the GT warp 0.73 on the final images, covisible depth-consistent share 0.40, default lens; the albedo adjudication C6a confirms it: diffuse-reflectance ZNCC 0.80 at the same warp, below 0.95, so the GT warp does not register the renders (rule of 2026-10-17 20:38).",
+      "date": "2026-10-17",
+      "source": "Training data audit changelog 2026-10-17 20:38, scripts/gt_audit/hypersim_scene_audit.py C6a, runs/gt_audit/hypersim_c6a/c6_failures/audit.json"
+    },
+    {
+      "scene": "ai_039_004",
+      "reason": "Tranche-3 audit C6 camera convention: median luminance ZNCC along the GT warp 0.77, covisible depth-consistent share 0.31, non-default lens; the albedo adjudication C6a confirms it: diffuse-reflectance ZNCC 0.90 at the GT warp under the scene's camera, below 0.95 (rule of 2026-10-17 20:38).",
+      "date": "2026-10-17",
+      "source": "scripts/gt_audit/hypersim_scene_audit.py, runs/gt_audit/hypersim_tranche3/audit.json; Training data audit changelog 2026-10-17 20:38, scripts/gt_audit/hypersim_scene_audit.py C6a, runs/gt_audit/hypersim_c6a/c6_failures/audit.json"
+    },
+    {
+      "scene": "ai_053_001",
+      "reason": "Tranche-3 audit C6 camera convention: median luminance ZNCC along the GT warp 0.91, covisible depth-consistent share 0.13, non-default lens; the albedo adjudication C6a confirms it: diffuse-reflectance ZNCC 0.88 at the GT warp under the scene's camera, below 0.95 (rule of 2026-10-17 20:38).",
+      "date": "2026-10-17",
+      "source": "scripts/gt_audit/hypersim_scene_audit.py, runs/gt_audit/hypersim_tranche3/audit.json; Training data audit changelog 2026-10-17 20:38, scripts/gt_audit/hypersim_scene_audit.py C6a, runs/gt_audit/hypersim_c6a/c6_failures/audit.json"
+    },
+    {
+      "scene": "ai_026_001",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_026_002",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_026_003",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_031_001",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_031_003",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_031_004",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_036_001",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_036_002",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_036_003",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_041_001",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_041_002",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_041_003",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_046_001",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_046_002",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ai_046_003",
+      "reason": "Test slice hypersim_final_ladder of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    }
+  ],
+  "multilum": [
+    {
+      "scene": "elm_storage27",
+      "reason": "Camera drift 4.3 px (global monotone) breaks the zero-motion label; audit item G5 drops the 5 scenes drifting >= 2 px from mm_train.",
+      "date": "2026-10-12",
+      "source": "Training data audit, 2026-10-11 audit, C and G5"
+    },
+    {
+      "scene": "elm_basebath3",
+      "reason": "Camera drift 4.3 px (global monotone) breaks the zero-motion label; audit item G5.",
+      "date": "2026-10-12",
+      "source": "Training data audit, 2026-10-11 audit, C and G5"
+    },
+    {
+      "scene": "willow_atrium3",
+      "reason": "Camera drift 4.2 px (global monotone) breaks the zero-motion label; audit item G5.",
+      "date": "2026-10-12",
+      "source": "Training data audit, 2026-10-11 audit, C and G5"
+    },
+    {
+      "scene": "elm_storage21",
+      "reason": "Local motion 3.2 px between illuminations breaks the zero-motion label; audit item G5.",
+      "date": "2026-10-12",
+      "source": "Training data audit, 2026-10-11 audit, C and G5"
+    },
+    {
+      "scene": "kingston_storage8",
+      "reason": "Local motion 2.1 px between illuminations breaks the zero-motion label; audit item G5.",
+      "date": "2026-10-12",
+      "source": "Training data audit, 2026-10-11 audit, C and G5"
+    },
+    {
+      "scene": "everett_dining1",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_dining2",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen12",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen14",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen17",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen18",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen2",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen4",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen5",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen6",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen7",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen8",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_kitchen9",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_living2",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_living4",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby1",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby11",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby12",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby13",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby14",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby15",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby16",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby17",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby18",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby19",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby2",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby20",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby3",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby4",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "everett_lobby6",
+      "reason": "Test slice multilum_everett of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "32-d410-revisit1",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "32-d414-revisit4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_1floor_bathroom3",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_2floor_bedroom3",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_laundry17",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_revis_kitchen16",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_revis_kitchen4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_revis_kitchen8",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_storage14",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_storage29",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "elm_storage4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fulkerson_revis_dining4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fulkerson_revis_dining5",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fulkerson_revis_living1",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "joy_hallway4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "joy_kitchen1",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "joy_kitchen5",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "joy_kitchen6",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "kingston_kitchen2",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "kingston_kitchen26",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "kingston_kitchen27",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "kingston_library5",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "kingston_storage11",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "kingston_storage3",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "kingston_storage37",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_drylab10",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_experiment15",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_experiment34",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_experiment42",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_experiment57",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_experiment6",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_experiment66",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_experiment92",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "main_laser13",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "marlborough_living3",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "state_kitchen7",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "state_smallbathroom3",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "summer_kitchen1",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "summer_living16",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "west_kitchen15",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "willow_basement12",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "willow_basement28",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "willow_bathroom4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "willow_bedroom4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "willow_dining4",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "willow_kitchen26",
+      "reason": "Test slice multilum_train_draw of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    }
+  ],
+  "blendedmvs": [
+    {
+      "scene": "5bf21799d43923194842c001",
+      "reason": "Photo layer misregistered against its mesh render in at least 10 views (119 of 1,047 scene pairs, 20 to 90 px off the depth+pose label).",
+      "date": "2026-10-12",
+      "source": "Training data audit, 2026-10-11 audit, B"
+    }
+  ],
+  "scannetpp": [
+    {
+      "scene": "06bd2cf800",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "076c822ecc",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0796447f4b",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "079a326597",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "07b8312ea9",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "07e6f56969",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "07f5b601ee",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "07ff1c45bb",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "086f09d6e3",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "08bbbdcc3d",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "08bd80ce2a",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "09a6767fc2",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "09bced689e",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "09d6e808b4",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0a184cf634",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0a5c013435",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0a76e06478",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0a7cc12c0e",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0affa0f99f",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0b031f3119",
+      "reason": "Test slice scannetpp_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    }
+  ],
+  "megadepth": [
+    {
+      "scene": "0008",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0015",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0019",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0021",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0022",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0024",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0025",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0032",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0063",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "1589",
+      "reason": "Test slice megadepth_romatch_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    }
+  ],
+  "holicity": [
+    {
+      "scene": "-53OI-EiQ3lMTA2tjciVkw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-73Oh6a5ifAXhLtRP6YWTw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-86-Ht9cBArxEOny9IIAOg",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-8BpeShuI8fRAosemESHuw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-Cs4XR0vc9bwHK_kO2vm2g",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-CzngOnpJutDzvLrySrBXA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-F6AlVEmzAWE1Qzs4Oymew",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-GPHgOanka2ZctRXFZquag",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-HcmVtN1P16_6N2B1nphEA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-S6PRJaRp--Hje-OINfKQQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-_xhd6lYk8PXnxGcnlBqEQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-a8toxDb0OGd1wxbHEsQWw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-aHpjGBeR5KYM9ncTsZsOg",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-ejjK3Uzsl8Z_ibPY2sn5g",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-fgExr0l17A49608XM88dA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-jniRp3OGEKIgst2ill9FQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-l4GGRwWZtSK023V-mYbKQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-nP3Qz2ARMqvEc40DsvJ-A",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-oikwDu9zDrF7H60ftpdeA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-ty6bofyzc_1NMASsD9gFQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-zaoxRGkNAbHHQPG4gQbSA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "-zqZAPXOP6gMNT3v8_lMSQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "00orkcPxOTqyPLuK6O4QjA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "04VGrFZcwuiPyNPkfQEexg",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "07TYHkVSuQuD7RAJ7niO4g",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "08MFSHVcRFREMuPhq4oFtA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "08k8XlI0s3SErkjsye6dZQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0CaO_aBVHuxiDK25FpZiFg",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0D-oNmL97Yj2-mPL6otvVQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0OU-tIIIiXfs-_Jq4vaanA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0R7iXsYAujuy1v5pj6y5VA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0SBEJdxqub2_lCwUsaMAZg",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0TrSggJx1izrzCWAScDlbg",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0cn2ql3N6cvfLh_K4s7mcQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0dvbdHw6utG21gl1mJj3ng",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0egteJWQmwDwqKV5gonDMw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0ljGvE1-oXdUpQWiySgFag",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0r_6v2JD3OPyKBS6rDiekQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0s-cJX5rnhqLQpHQu070Tw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0ti9Kq5ZOgkK774caYPw_w",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0toujWaq_F1LFswfoJEAVw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "0wCptf355u62q3aTThh8QA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "1-ZQt8U9iVDthUyOGwDX3Q",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "10YuS2cGPE2292k2B8yRRQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "12Y80PAR5N36oXiMyOzbUQ",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "12cd-5-tzKpJ0nH-92bKMg",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "12zNShJPDMunwSHywkuNAA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "14mewobUjq3mWcuteQYvJA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "16jmELt6kvhI043BHyDfgA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "17i54tKsJdFmPhNom-5HlA",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "18a2kmFPKSr74rKL1j1ULw",
+      "reason": "Test slice holicity_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "1CVqwhTi7FEQKWhBz1D-Vw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "1PIZKgIUL-G53OjFW3gEHA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "1QhBb4AQaQuuYtzJ8AGZ3Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "1YS_kk5YWVu6YprRZYpWiA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "2C3VqMycnfLtJgd_NVAfuA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "2anq5USnXXPUQiilsjVjAQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "2ayYcgvr4_Bsc2m6wLuikg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "2nWybKHlodYMx6mplLDgHQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "3-942UKAXIdmynrRWEz10g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "341g_ctU343AsuBaEsT9lQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "3TvJnhUcFDb4yQwn7PKZiA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "3Uo_VXAgjGSaAFVuFtSIuw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "3oyWXMPKo0HXxarxTWJxZA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "3u8EdR2iTCkJXbqKPmNI1A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "4DchzvNJxTHsMDC_XWOMQQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "4KkRdulIa9OY-thpM2nH-Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "4e-XvCDzXmdLNs5450HKqQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "4iV3hVpiXnwaYahQi7vkpw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "4od3B93ZiCTPNc5oeBrl3Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "5C3ggNZ7FkkJMj9ynqm0qQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "5JQBGgJyP1JlWGkT3OZWig",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "5OFqh9IhDbs8wNbj1bqFIQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6689p9OIHCQSmAjVWuREMA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "68elSFDp_p0gBJ1HeKVJAQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6GbF47Oymr13crctOsjNVg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6TaVn9C7tXgH2TuiHZv0sg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6U_Kpt2lpwpuerg3U70W7w",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6b7q7-fbhjNVcn52L767xg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6nXMsJ46_HvteHY16U24Mg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6rT_SyVBqAjmjDQiOiDWlA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "6v0UxPYxxsZRnBWBqN3Mpw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "7KRX9NTLp6AxkxrMk7Aqcw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "7KVgBK7HPckoLT-FAP3GdQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "7W_cGNBbplqPlnsB42rJgw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "8D5hg0DImFW-91OMYWYh3A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "8eNudjPgWepzK69rMIKzcw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "8wBY9WvObl07YpOLVJ_Sdw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "AParzC7tXixeCRqIXgUZHQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "AV2fXiYZ_u7YPZYqBGYlSw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "AraGvtbHptsK_nWh8IcBmQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "BFEdJ3SkThzbqR6N5B_9qA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "BHUVMLjCjMRs6bKkmkdz4Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "BMW39YJ3XgBRgLQ5RBhE9A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "BUI72UlwEX6H0Ug2q-bn8w",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "BVWQgMpMMpMZk0uDC71zBg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "BkD_D5Z90tr63XBWln0xZA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "BzgwhPG3mpdrfh-dNgg_zA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "CwXLgLuyDiOoKT0Xj5Gf0Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "D4jNwI_h5OHnte9lSStasw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "DNuSftYUJlet-xSt_Vv41g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "DZJ6Q5ePkdghlAUCyptq9w",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Db0vaGrkfDn9PNK45o4BsA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "E3oW-DAgLGr9hIXah4GiEg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ECT4D3OpmdHQcG6J54lkwg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "EGJUmkpEc-44VGuhtYJkDg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "EI1ssuGOnn_1JddpOHor5g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "EI4zFh0_KN70pQBboI76Pg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "EbaZ8srV7dnnKAkMzf9tfw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "EeIAYqUIyYxpbEWAeg7AQQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Eo4wox2-c1VLmQ_M6augig",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "EwFr40ib9qKmZiCnaXCUyg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "F2BVhyiI6ran7MYaJaWBoQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "FGk90CVLHrMB7Sx1tuwlsw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "FUEzasRNCUF0teceykb-zw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "FaUlCAhBWPhgXqbZGpegOA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "FnjmGbpyTX7yx0z3jqFasg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "FuTOQKugzx6bisUP1YQn8g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "GGb-Ta9z6e8K93aJWy0sjw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "GOrhMF34z2881ImmlCY9_Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "GV52SmMBPpuTlVJG8YYBnA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "GY7ZGn5oYW-eMOQEFrIK3g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "GYpJPQ_k0EwrRA8EwDy-lg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Ga5Eb3KKzSyFteC_qK1Mbg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Gw6pyJbEHA5QIjf8ioEK_Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "GxgtgW9tgNnllKYeiAHceg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "H8os3B_JdLw57V9T2BqPyw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "I-Yhz3yX_YY1O-xwp3Z3Zg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "IUx4w6J6UNKlBthQk6TBMQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "IaUijR4hoDxKTEF7ilJ4Sg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "IjNdhEkdwGYyHfbIb7ZCGA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Ijogh0DuV3QArHF4HjMPtw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "IsdXgw9mrePcrGN3YrJK0g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "IseA7MHU8bePlfWkSdqdXg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "JJgtFlsXocZ-7fxKcWr3Kg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "JueX4V8nKwkcmizNMZRkeg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Jwi-LhN2UFtyHay2fH0ynQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "K7GymGHLaeM0OaDq-MHQ6A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "KUSf_Vc3rSD4MOOwWOBpBw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "LNibmMfZYuT8U09k7Us4Fw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "LdE0J47guoBmrQei-4Gq7A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Lii3_h3uTVqPIQbEetouBQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "LlTURQxhwrvAPHvGT6wETQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "MPsF6ZJHEBOdv2DSds3tCQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "MrtSPN7J8xZJ5Rc93Cd9pQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "N-4IXfsxjQoiIcEXvK8xBg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "NQ7T1_DBWeq5cZlWEf-ZiA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "NXptQvfEwkzjz2r-dBXz6g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Nr3VjDoTJNA_peZPVO1QnA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "O7iwicnIF4E3phwaCcCYjQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "OIVPijH6-6vT4p3SC8fsZQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "OJaSnCZcVCI3hidpldR6fQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Oqa8rGcLsdDaCWLfQP5bkQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Ou_tuJgn1f5siEWED3ehYg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "P5wl6cEEXA4l3IIf3WNEYQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "PK6XbkMxAfxATKXI4AN78A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "PLBNhYecLEhStWtxY2vtEQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "P_AfL71wdAwmHODQBDe7uw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "PzNXkzKqxUh4tTWr0rHYSA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "QCxXcrkrnBmLXyAtdJsOOQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "QO5E4VEzeWVXFr1UvZZxjw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "RM408m8QsILhujDNL3fI1w",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "RNaSkcRCJQkrrqi51rupuw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "RespgTLl0vAxsqw4nRAzcQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "SCDfZhX-lBuZk7sGTVCL_g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "SNzT-gjQTGjDbp-I1MrEfw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Si2rGyXVwrMBl_E22iTrzw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "SkBAfaBF-LqCJu0tbMT_tQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "SstMWYvSBV19qm4yWcpfpw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "SwIJtHk693C-_P8Wz25xYQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "SznVece292XyqBYYNiyTFg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "T19VO7GIKLYS-wYc7tbPgw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "TM8vs2VwshYrU9lJXs7tVQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "TT2AWUY0UuP1JzIm4C6fXQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "UhOhpE7j5p0GQg15-RePGg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Uixbuoa-i3c4OCCZiFLLaA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "UokrmdLGGZzj-gNcz6kBPw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "VD96QNMW-l5B8SX52zyFow",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Vfqzt43lEGFYBHjdBIjUjA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "VkscIhzhsqS8zL_tJvf-MA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "WMtBu4xCdB5WKh8_h9hfAQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "WNiIZmAgQhwpobttmaX3Lg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "WRUk_ZGPxNHgV-QGXPLwxA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "WVlVRsdhTBE9pfQlEHf46Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Wermo65mQQF9yDXzGvmhuw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Wmm0NuUB43GBEDlBlfecUw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "WrUPF_15AXT3zoOrCwQcbw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "X4gNnGUNGT2cfWkNHoM9rw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "XJxZ-2ppx8zOLssGi5TTsA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "XYjM1D3xgJ-Er3rj43YyeQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "XwN3k2w62ZQXMVLyVrmwXQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Y0-WHg6DhnogfXb15gsbYw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Y5Ayf4pBWDf1kJHCHciTww",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "YBchwqKxHieTIPPdruetaA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "YTaGfqvMW4vFSqxUhGIzig",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "YXoNnIxJOZbwFsj4BCN9MQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Ya13megdWp_eyqgZYhUT5A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "YfjYxXWV0Q6Xd3rhMNBCkQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Ys7W0QUd-tU2AdraJbsiaA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ZFFmv1sQmtKhXJ92vKJ9IQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ZbOF3SThvA3Mr6NCxSiQYw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Zo9ltxzbut-kpcLOkcWdRQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "Zs8hQVoOdwijHsMbnUTAAw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ZyS15eUkr3S_RWE6ZIlzPg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ZywyvyBlVD_2Tc3iFoEU2w",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "_SYxNGBtZsbF23pV__dFAg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "_jTNj-haVlIwnwgjSBZJBg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "a4xUQKnUR0qvqyN7uEAF6A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "agOCuGnGamtmZVsO_hDiZQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ahCFSfkmzCsgRRMLR8MFIA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "aqInu04SbGI7V62OtXiB4A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "bTM53MtgA6Y492_ujrPTfA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "bcirUbIISIz1GPLDYm0-Og",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "bdK0Az5Ahd-GjFp_VPizmQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "bnHmdUHmkGPukBjUXbF50g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "btE_5xnDXjHZ-NkYVO2K_g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "cJlu6Ej4ka54Nuu-XljZcw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "cWA_skacCTDmzM7CSEc-rQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "cYv4rLTWVCldxH0w1M0Ejg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "cc_xUCEbkr8IjSlD1ikRqg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "cn_iXG1T6f29Jja5N5Upng",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "d9p4R8I__ucROMSt1ovb_Q",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "dVUJNvhGDS3vmDKYH3uFsw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "dYADn2TnJla12ZWKPhugpA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "d_3a5EtXmKoQYtO4WXdGRQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "daUKgT8vD6hxIc2QmVpY_A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "dcD1wviiiD0Wnce8DbsJ5g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "e8uOKzQBjA392ZDFxrQKGw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "eBbXl2Y_pM3fJjM4RO-w9g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ePeh-uo3-0xL-5IuKNIOfQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "eVInM__epLlVb43bjDdzxg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "erCPy1mIAM9XBY1fuuDSwQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fLpsIo7m7D-JKOKmZo67EA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fY1MXT8ErrSZW0FEF62qgQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "f_Qx0kogn-XrNOnkF6oPoA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fbVVNNz0fhKF_CtPUwog_A",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ffeZ9th8w6byN5RE1GgO2g",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fo_8RzhX4RPdfoq8761uRg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fz1GZrgsAKxow3QE2ImNiQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "fzNrlO9G4uQ40Ux8j5o_KA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "g1TGEVSpynAIzugA_x6QVA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "gJx3h-32DhjfzcxI31mPbQ",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "gRvgw-bD-ZepxGHtmwqzgg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "gXdhbVpOUSf_yQ_rAEDcGA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "gh59rkxstBp1zOFNi7iqDg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "gken2OCW4AS-pQawy4uwNw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "gxatso22H1QCvYsQljFhQw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "hCOkVDz6_RpRpNa8DpRDWg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "hUR65MQabPTgDa84lxEjsw",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "ii2AXXiCJKm8iPEEExFEwA",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    },
+    {
+      "scene": "jdTrlKwUWSxKkthOegSrOg",
+      "reason": "Test slice holicity_fresh_test of the shared matcher/scorer split.",
+      "date": "2026-10-14",
+      "source": "shared split (configs/shared_split.json)"
+    }
+  ]
+}

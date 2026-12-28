@@ -1,0 +1,574 @@
+{
+  "_doc": "Tripod position, view and room of each Multi-Illumination everett test scene, for evaluations that resample everett by cluster. Written by scripts/build_multilum_everett_groups.py from the input photographs and the dataset's meta.json alone. `scenes` maps a scene to its room, its tripod group (the camera did not move) and its view group (a chain of scenes, each showing the same spot as the next from a camera moved by at most 8 % of the frame width, plus the pairs the photographs cannot decide, source 'by eye'); a group is named by its first scene. `tripod_groups` and `view_groups` list the members; `tripod_links` and `view_links` are the pairs that make the groups (connected components); `borderline` are the pairs close to a threshold with the decision taken. From fine to coarse the clusters are tripod, view, room; the coarser one is the more conservative choice for an interval. Scenes of different view groups in one room can still show parts of the same furniture from another position.",
+  "date": "2026-11-16",
+  "rule": {
+    "image": "mean of the 25 dir_<i>_mip2.jpg, 750 x 500 px, grey",
+    "image_width_px": 750,
+    "matcher": "SIFT (2500 features), ratio test 0.75, homography by USAC_MAGSAC (3.0 px)",
+    "opencv": "4.13.0",
+    "min_matches": 20,
+    "max_median_displacement_px": 6.0,
+    "view_max_median_displacement_px": 60.0,
+    "pairs_tested": 435,
+    "closure": "connected components of the links of a level",
+    "scene_matches": "second evidence, not part of the rule: the same measure with the chrome and the grey probe ball and their sticks masked out in both images (bounding boxes of meta.json plus 8 px)",
+    "probe_shift_px": "second evidence, not part of the rule: the larger of the distances between the two chrome-ball centres and between the two grey-ball centres (meta.json), in px of the 750 px wide image",
+    "borderline_window": "no link of a level, but matches >= 10 (or scene_matches >= 8) at a displacement <= 15.0 px (tripod) or 60.0 px (view); or a tripod link with matches < 30 or displacement > 4.0 px"
+  },
+  "n_scenes": 30,
+  "n_tripod_groups": 25,
+  "n_view_groups": 19,
+  "n_rooms": 4,
+  "scenes": {
+    "everett_dining1": {
+      "room": "dining",
+      "tripod": "everett_dining1",
+      "view": "everett_dining1"
+    },
+    "everett_dining2": {
+      "room": "dining",
+      "tripod": "everett_dining1",
+      "view": "everett_dining1"
+    },
+    "everett_kitchen12": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen12",
+      "view": "everett_kitchen12"
+    },
+    "everett_kitchen14": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen14",
+      "view": "everett_kitchen14"
+    },
+    "everett_kitchen17": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen17",
+      "view": "everett_kitchen14"
+    },
+    "everett_kitchen18": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen18",
+      "view": "everett_kitchen18"
+    },
+    "everett_kitchen2": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen2",
+      "view": "everett_kitchen2"
+    },
+    "everett_kitchen4": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen4",
+      "view": "everett_kitchen4"
+    },
+    "everett_kitchen5": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen5",
+      "view": "everett_kitchen4"
+    },
+    "everett_kitchen6": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen6",
+      "view": "everett_kitchen6"
+    },
+    "everett_kitchen7": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen6",
+      "view": "everett_kitchen6"
+    },
+    "everett_kitchen8": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen8",
+      "view": "everett_kitchen8"
+    },
+    "everett_kitchen9": {
+      "room": "kitchen",
+      "tripod": "everett_kitchen9",
+      "view": "everett_kitchen8"
+    },
+    "everett_living2": {
+      "room": "living",
+      "tripod": "everett_living2",
+      "view": "everett_living2"
+    },
+    "everett_living4": {
+      "room": "living",
+      "tripod": "everett_living4",
+      "view": "everett_living4"
+    },
+    "everett_lobby1": {
+      "room": "lobby",
+      "tripod": "everett_lobby1",
+      "view": "everett_lobby1"
+    },
+    "everett_lobby11": {
+      "room": "lobby",
+      "tripod": "everett_lobby11",
+      "view": "everett_lobby11"
+    },
+    "everett_lobby12": {
+      "room": "lobby",
+      "tripod": "everett_lobby11",
+      "view": "everett_lobby11"
+    },
+    "everett_lobby13": {
+      "room": "lobby",
+      "tripod": "everett_lobby11",
+      "view": "everett_lobby11"
+    },
+    "everett_lobby14": {
+      "room": "lobby",
+      "tripod": "everett_lobby14",
+      "view": "everett_lobby14"
+    },
+    "everett_lobby15": {
+      "room": "lobby",
+      "tripod": "everett_lobby15",
+      "view": "everett_lobby15"
+    },
+    "everett_lobby16": {
+      "room": "lobby",
+      "tripod": "everett_lobby16",
+      "view": "everett_lobby16"
+    },
+    "everett_lobby17": {
+      "room": "lobby",
+      "tripod": "everett_lobby17",
+      "view": "everett_lobby17"
+    },
+    "everett_lobby18": {
+      "room": "lobby",
+      "tripod": "everett_lobby18",
+      "view": "everett_lobby18"
+    },
+    "everett_lobby19": {
+      "room": "lobby",
+      "tripod": "everett_lobby18",
+      "view": "everett_lobby18"
+    },
+    "everett_lobby2": {
+      "room": "lobby",
+      "tripod": "everett_lobby2",
+      "view": "everett_lobby1"
+    },
+    "everett_lobby20": {
+      "room": "lobby",
+      "tripod": "everett_lobby20",
+      "view": "everett_lobby18"
+    },
+    "everett_lobby3": {
+      "room": "lobby",
+      "tripod": "everett_lobby3",
+      "view": "everett_lobby1"
+    },
+    "everett_lobby4": {
+      "room": "lobby",
+      "tripod": "everett_lobby4",
+      "view": "everett_lobby4"
+    },
+    "everett_lobby6": {
+      "room": "lobby",
+      "tripod": "everett_lobby6",
+      "view": "everett_lobby6"
+    }
+  },
+  "tripod_groups": {
+    "everett_dining1": [
+      "everett_dining1",
+      "everett_dining2"
+    ],
+    "everett_kitchen12": [
+      "everett_kitchen12"
+    ],
+    "everett_kitchen14": [
+      "everett_kitchen14"
+    ],
+    "everett_kitchen17": [
+      "everett_kitchen17"
+    ],
+    "everett_kitchen18": [
+      "everett_kitchen18"
+    ],
+    "everett_kitchen2": [
+      "everett_kitchen2"
+    ],
+    "everett_kitchen4": [
+      "everett_kitchen4"
+    ],
+    "everett_kitchen5": [
+      "everett_kitchen5"
+    ],
+    "everett_kitchen6": [
+      "everett_kitchen6",
+      "everett_kitchen7"
+    ],
+    "everett_kitchen8": [
+      "everett_kitchen8"
+    ],
+    "everett_kitchen9": [
+      "everett_kitchen9"
+    ],
+    "everett_living2": [
+      "everett_living2"
+    ],
+    "everett_living4": [
+      "everett_living4"
+    ],
+    "everett_lobby1": [
+      "everett_lobby1"
+    ],
+    "everett_lobby11": [
+      "everett_lobby11",
+      "everett_lobby12",
+      "everett_lobby13"
+    ],
+    "everett_lobby14": [
+      "everett_lobby14"
+    ],
+    "everett_lobby15": [
+      "everett_lobby15"
+    ],
+    "everett_lobby16": [
+      "everett_lobby16"
+    ],
+    "everett_lobby17": [
+      "everett_lobby17"
+    ],
+    "everett_lobby18": [
+      "everett_lobby18",
+      "everett_lobby19"
+    ],
+    "everett_lobby2": [
+      "everett_lobby2"
+    ],
+    "everett_lobby20": [
+      "everett_lobby20"
+    ],
+    "everett_lobby3": [
+      "everett_lobby3"
+    ],
+    "everett_lobby4": [
+      "everett_lobby4"
+    ],
+    "everett_lobby6": [
+      "everett_lobby6"
+    ]
+  },
+  "view_groups": {
+    "everett_dining1": [
+      "everett_dining1",
+      "everett_dining2"
+    ],
+    "everett_kitchen12": [
+      "everett_kitchen12"
+    ],
+    "everett_kitchen14": [
+      "everett_kitchen14",
+      "everett_kitchen17"
+    ],
+    "everett_kitchen18": [
+      "everett_kitchen18"
+    ],
+    "everett_kitchen2": [
+      "everett_kitchen2"
+    ],
+    "everett_kitchen4": [
+      "everett_kitchen4",
+      "everett_kitchen5"
+    ],
+    "everett_kitchen6": [
+      "everett_kitchen6",
+      "everett_kitchen7"
+    ],
+    "everett_kitchen8": [
+      "everett_kitchen8",
+      "everett_kitchen9"
+    ],
+    "everett_living2": [
+      "everett_living2"
+    ],
+    "everett_living4": [
+      "everett_living4"
+    ],
+    "everett_lobby1": [
+      "everett_lobby1",
+      "everett_lobby2",
+      "everett_lobby3"
+    ],
+    "everett_lobby11": [
+      "everett_lobby11",
+      "everett_lobby12",
+      "everett_lobby13"
+    ],
+    "everett_lobby14": [
+      "everett_lobby14"
+    ],
+    "everett_lobby15": [
+      "everett_lobby15"
+    ],
+    "everett_lobby16": [
+      "everett_lobby16"
+    ],
+    "everett_lobby17": [
+      "everett_lobby17"
+    ],
+    "everett_lobby18": [
+      "everett_lobby18",
+      "everett_lobby19",
+      "everett_lobby20"
+    ],
+    "everett_lobby4": [
+      "everett_lobby4"
+    ],
+    "everett_lobby6": [
+      "everett_lobby6"
+    ]
+  },
+  "tripod_links": [
+    {
+      "a": "everett_dining1",
+      "b": "everett_dining2",
+      "matches": 122,
+      "median_displacement_px": 0.13,
+      "scene_matches": 23,
+      "scene_median_displacement_px": 0.08,
+      "probe_shift_px": 0.2,
+      "source": "rule"
+    },
+    {
+      "a": "everett_kitchen6",
+      "b": "everett_kitchen7",
+      "matches": 97,
+      "median_displacement_px": 0.87,
+      "scene_matches": 56,
+      "scene_median_displacement_px": 0.81,
+      "probe_shift_px": 1.4,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby11",
+      "b": "everett_lobby12",
+      "matches": 47,
+      "median_displacement_px": 0.06,
+      "scene_matches": 13,
+      "scene_median_displacement_px": 0.04,
+      "probe_shift_px": 0.3,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby11",
+      "b": "everett_lobby13",
+      "matches": 40,
+      "median_displacement_px": 0.09,
+      "scene_matches": 14,
+      "scene_median_displacement_px": 0.11,
+      "probe_shift_px": 0.4,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby12",
+      "b": "everett_lobby13",
+      "matches": 46,
+      "median_displacement_px": 0.07,
+      "scene_matches": 13,
+      "scene_median_displacement_px": 0.08,
+      "probe_shift_px": 0.5,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby18",
+      "b": "everett_lobby19",
+      "matches": 69,
+      "median_displacement_px": 0.2,
+      "scene_matches": 27,
+      "scene_median_displacement_px": 0.2,
+      "probe_shift_px": 1.3,
+      "source": "rule"
+    }
+  ],
+  "view_links": [
+    {
+      "a": "everett_dining1",
+      "b": "everett_dining2",
+      "matches": 122,
+      "median_displacement_px": 0.13,
+      "scene_matches": 23,
+      "scene_median_displacement_px": 0.08,
+      "probe_shift_px": 0.2,
+      "source": "rule"
+    },
+    {
+      "a": "everett_kitchen6",
+      "b": "everett_kitchen7",
+      "matches": 97,
+      "median_displacement_px": 0.87,
+      "scene_matches": 56,
+      "scene_median_displacement_px": 0.81,
+      "probe_shift_px": 1.4,
+      "source": "rule"
+    },
+    {
+      "a": "everett_kitchen8",
+      "b": "everett_kitchen9",
+      "matches": 43,
+      "median_displacement_px": 54.09,
+      "scene_matches": 23,
+      "scene_median_displacement_px": 35.38,
+      "probe_shift_px": 54.9,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby1",
+      "b": "everett_lobby2",
+      "matches": 26,
+      "median_displacement_px": 50.19,
+      "scene_matches": 20,
+      "scene_median_displacement_px": 50.12,
+      "probe_shift_px": 100.0,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby11",
+      "b": "everett_lobby12",
+      "matches": 47,
+      "median_displacement_px": 0.06,
+      "scene_matches": 13,
+      "scene_median_displacement_px": 0.04,
+      "probe_shift_px": 0.3,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby11",
+      "b": "everett_lobby13",
+      "matches": 40,
+      "median_displacement_px": 0.09,
+      "scene_matches": 14,
+      "scene_median_displacement_px": 0.11,
+      "probe_shift_px": 0.4,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby12",
+      "b": "everett_lobby13",
+      "matches": 46,
+      "median_displacement_px": 0.07,
+      "scene_matches": 13,
+      "scene_median_displacement_px": 0.08,
+      "probe_shift_px": 0.5,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby18",
+      "b": "everett_lobby19",
+      "matches": 69,
+      "median_displacement_px": 0.2,
+      "scene_matches": 27,
+      "scene_median_displacement_px": 0.2,
+      "probe_shift_px": 1.3,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby18",
+      "b": "everett_lobby20",
+      "matches": 42,
+      "median_displacement_px": 27.45,
+      "scene_matches": 21,
+      "scene_median_displacement_px": 31.62,
+      "probe_shift_px": 26.9,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby19",
+      "b": "everett_lobby20",
+      "matches": 59,
+      "median_displacement_px": 27.61,
+      "scene_matches": 26,
+      "scene_median_displacement_px": 32.14,
+      "probe_shift_px": 27.8,
+      "source": "rule"
+    },
+    {
+      "a": "everett_lobby2",
+      "b": "everett_lobby3",
+      "matches": 46,
+      "median_displacement_px": 18.4,
+      "scene_matches": 35,
+      "scene_median_displacement_px": 18.47,
+      "probe_shift_px": 19.4,
+      "source": "rule"
+    },
+    {
+      "a": "everett_kitchen4",
+      "b": "everett_kitchen5",
+      "matches": 15,
+      "median_displacement_px": 8.75,
+      "scene_matches": 8,
+      "scene_median_displacement_px": 57.5,
+      "probe_shift_px": 16.1,
+      "source": "by eye",
+      "reason": "Same sink, faucet and dish rack at a similar framing by eye. All 15 matches lie on the chrome ball (it stands within 9 px of its place in the other scene); with the balls masked 8 matches remain at about 58 px, below the 20 the rule asks for. The photographs cannot decide whether this is one view, so the pair is grouped."
+    },
+    {
+      "a": "everett_kitchen14",
+      "b": "everett_kitchen17",
+      "matches": 12,
+      "median_displacement_px": 4.5,
+      "scene_matches": 5,
+      "scene_median_displacement_px": 212.56,
+      "probe_shift_px": 11.8,
+      "source": "by eye",
+      "reason": "Same crock pot on a kitchen counter. 10 of the 12 matches lie on the chrome ball (within 5 px of its place in the other scene); with the balls masked nothing consistent remains, and by eye the counter edge lies at another height of the frame. The photographs cannot decide whether this is the same spot from a slightly moved camera, so the pair is grouped."
+    }
+  ],
+  "borderline": [
+    {
+      "a": "everett_kitchen14",
+      "b": "everett_kitchen17",
+      "matches": 12,
+      "median_displacement_px": 4.5,
+      "scene_matches": 5,
+      "scene_median_displacement_px": 212.56,
+      "probe_shift_px": 11.8,
+      "decision": "no link by the rule, grouped by eye at the view level"
+    },
+    {
+      "a": "everett_kitchen4",
+      "b": "everett_kitchen5",
+      "matches": 15,
+      "median_displacement_px": 8.75,
+      "scene_matches": 8,
+      "scene_median_displacement_px": 57.5,
+      "probe_shift_px": 16.1,
+      "decision": "no link by the rule, grouped by eye at the view level"
+    },
+    {
+      "a": "everett_lobby17",
+      "b": "everett_lobby18",
+      "matches": 10,
+      "median_displacement_px": 57.69,
+      "scene_matches": 4,
+      "scene_median_displacement_px": 433.85,
+      "probe_shift_px": 95.2,
+      "decision": "no view link by the rule: matches on the chrome ball only; by eye another part of the wall (no ledge in lobby17), a different view"
+    },
+    {
+      "a": "everett_lobby17",
+      "b": "everett_lobby19",
+      "matches": 13,
+      "median_displacement_px": 58.28,
+      "scene_matches": 0,
+      "scene_median_displacement_px": null,
+      "probe_shift_px": 95.3,
+      "decision": "no view link by the rule: matches on the chrome ball only; by eye another part of the wall, a different view"
+    },
+    {
+      "a": "everett_lobby17",
+      "b": "everett_lobby20",
+      "matches": 11,
+      "median_displacement_px": 37.81,
+      "scene_matches": 4,
+      "scene_median_displacement_px": 270.03,
+      "probe_shift_px": 95.2,
+      "decision": "no view link by the rule: matches on the chrome ball only; by eye the same golf bag, but about a quarter of the frame further right, a different view"
+    }
+  ]
+}

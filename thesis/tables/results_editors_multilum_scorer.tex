@@ -1,0 +1,28 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrllrr@{}}
+\toprule
+Editor & Edits & $a$ in \% & $w$ in ref-px & No & Conf. \\
+ & & [95\,\% interval] & [95\,\% interval] & $w$ & in \% \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Geometry-preserving prompts (tuning data, intervals over 8 scenes)}} \\
+Nano Banana Pro & 48 & 0.00 [0.00, 0.00] & 0.04 [0.04, 0.05] & 0 & 100.0 \\
+GPT Image 2 & 48 & 0.00 [0.00, 0.00] & 0.44 [0.30, 0.51] & 0 & 100.0 \\
+FLUX.2 klein 4B & 48 & 0.00 [0.00, 0.00] & 0.19 [0.16, 0.21] & 0 & 99.9 \\
+FLUX.2 dev & 48 & 0.00 [0.00, 0.00] & 0.07 [0.05, 0.10] & 0 & 100.0 \\
+Qwen-Image-Edit & 48 & 0.00 [0.00, 0.00] & 3.26 [2.98, 4.80] & 0 & 96.8 \\
+InstructPix2Pix & 48 & 0.00 [0.00, 0.00] & 0.04 [0.03, 0.04] & 0 & 100.0 \\
+OmniGen2 & 48 & 0.00 [0.00, 0.00] & 33.52 [12.26, 37.56] & 5 & 90.1 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Geometry-changing prompts (tuning data, intervals over 8 scenes)}} \\
+Nano Banana Pro & 48 & 0.00 [0.00, 0.02] & 0.03 [0.03, 0.04] & 0 & 96.3 \\
+GPT Image 2 & 48 & 0.00 [0.00, 0.00] & 3.26 [3.04, 5.99] & 0 & 93.8 \\
+FLUX.2 klein 4B & 48 & 0.00 [0.00, 0.00] & 0.15 [0.13, 0.18] & 0 & 99.7 \\
+FLUX.2 dev & 48 & 0.00 [0.00, 0.00] & 0.19 [0.07, 0.98] & 0 & 96.9 \\
+Qwen-Image-Edit & 48 & 0.00 [0.00, 0.00] & 7.12 [6.60, 9.83] & 0 & 94.7 \\
+InstructPix2Pix & 48 & 0.00 [0.00, 0.00] & 0.06 [0.03, 0.10] & 8 & 99.9 \\
+OmniGen2 & 48 & 0.00 [0.00, 0.00] & 30.20 [17.44, 39.30] & 0 & 93.1 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Relights of the same inputs (tuning data, intervals over 8 scenes)}} \\
+Relights & 192 & 0.00 [0.00, 0.00] & 0.11 [0.09, 0.13] & 0 & 100.0 \\
+\bottomrule
+\end{tabular}

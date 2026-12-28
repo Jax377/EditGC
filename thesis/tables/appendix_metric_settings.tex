@@ -1,0 +1,20 @@
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Metric & Version or revision & Model or setting \\
+\midrule
+Depth Anything V2 \cite{yang_depth_2024a} & transformers 5.8.0 & Large, Hugging Face conversion \\
+Metric3D v2 \cite{hu_metric3dv2_2024} & 2026-05-25 & ViT Large, aspect ratio kept, then padded \\
+PiDiNet \cite{su_pixel_2021} & d21aa881 & \texttt{table5\_pidinet.pth} \\
+Perspective Fields \cite{jin_perspective_2023} & d54be737 & PersNet-360Cities \\
+GeoCalib \cite{veicht_geocalib_2024} & 747054d7 & Pinhole camera, fixed seed \\
+NeurVPS \cite{zhou_neurvps_2019} & 72d95024 & ScanNet for rooms, SU3 for streets \\
+MEt3R \cite{asim_met3r_2025} & met3r 1.0.1 & MASt3R for reconstruction \\
+Structure distance \cite{tumanyan_splicing_2022,ju_direct_2023} & dinov2-small & Patch features of the full image \\
+RoMa \cite{edstedt_roma_2024} & romatch 0.1.2 & Indoor weights, first pass \\
+\midrule
+SSIM \cite{wang_image_2004} & pyiqa 0.1.15.post2 & Structural similarity \\
+LPIPS \cite{zhang_unreasonable_2018} & pyiqa 0.1.15.post2 & Feature distance \\
+DreamSim \cite{fu_dreamsim_2023} & dreamsim 0.2.1 & Ensemble \\
+CLIP \cite{radford_learning_2021} & open-clip-torch 3.3.0 & ViT-B-32, OpenAI weights \\
+\bottomrule
+\end{tabular}

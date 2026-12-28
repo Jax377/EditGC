@@ -1,0 +1,45 @@
+run_id: multilum_test
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: multilum/train
+  source_id: multilum
+  source_version: v1
+  license: "CC-BY"
+  glob: "dir_0_mip2.jpg"
+  limit: 8
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: vertex_gemini_nano_banana_pro
+    location: global
+    routing: payg
+    request_timeout_s: 120
+    pt_wait_max_retries: 10
+    pt_wait_cap_s: 30
+    default_params:
+      image_size: "1K"
+      aspect_ratio: match_input_image
+  - id: openai_gpt_image_2
+    request_timeout_s: 300
+    default_params:
+      quality: low
+      size: FullHD
+      aspect_ratio: match_input_image
+      background: opaque
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 4
+  per_call_timeout_s: 360
+
+retry:
+  max_attempts: 3
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 1

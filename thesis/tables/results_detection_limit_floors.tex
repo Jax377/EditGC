@@ -1,0 +1,26 @@
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \multicolumn{2}{c}{Detection limit (px) [95\,\% interval]} \\
+\cmidrule(l){2-3}
+Metric & Diffuse reflectance & Rescaled illumination \\
+\midrule
+Depth Anything V2 \cite{yang_depth_2024a} & 35 [12, 100] & 2 [1, 2] \\
+Metric3D v2 \cite{hu_metric3dv2_2024} & 20 [8, 60] & 2 [1, 20] \\
+PiDiNet \cite{su_pixel_2021} & 8 [5, $>$\,160] & 1 [1, 2] \\
+Perspective Fields \cite{jin_perspective_2023} & $>$\,160 [$>$\,160, $>$\,160] & 60 [12, 100] \\
+GeoCalib \cite{veicht_geocalib_2024} & $>$\,160 [100, $>$\,160] & 3 [1, 12] \\
+NeurVPS \cite{zhou_neurvps_2019} & 160 [60, $>$\,160] & 12 [5, 160] \\
+MEt3R \cite{asim_met3r_2025} & $>$\,160 [$>$\,160, $>$\,160] & 2 [1, 2] \\
+Structure distance \cite{tumanyan_splicing_2022,ju_direct_2023} & 35 [35, 60] & 0.5 [0.5, 1] \\
+RoMa \cite{edstedt_roma_2024} & 1 [1, 1] & 0.5 [0.5, 0.5] \\
+RoMa v2 \cite{edstedt_roma_2026} & 1 [1, 1] & 0.5 [0.5, 1] \\
+EditGC (ours) & 1 [1, 1] & 0.5 [0.5, 1] \\
+\addlinespace
+SSIM \cite{wang_image_2004} & 12 [8, 35] & 0.5 [0.5, 0.5] \\
+LPIPS \cite{zhang_unreasonable_2018} & 35 [20, 35] & 2 [2, 3] \\
+DreamSim \cite{fu_dreamsim_2023} & $>$\,160 [$>$\,160, $>$\,160] & 35 [20, 60] \\
+CLIP \cite{radford_learning_2021} & $>$\,160 [$>$\,160, $>$\,160] & 12 [8, 20] \\
+\bottomrule
+\end{tabular}

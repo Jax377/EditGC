@@ -1,0 +1,45 @@
+{
+  "cache": [
+    "scorer/cache/train_v2ft_def3s9000_f2",
+    "scorer/cache/train_displace_v2ft_def3s9000_f2",
+    "scorer/cache/train_mask_v2ft_def3s9000_f2",
+    "scorer/cache/train_real_multilum_v2ft_def3s9000_f2",
+    "scorer/cache/train_real_holicity_v2ft_def3s9000_f2"
+  ],
+  "out": "scorer/final_v2ft_def3s9000_s0",
+  "steps": 12000,
+  "batch": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup": 200,
+  "seed": 0,
+  "workers": 4,
+  "device": null,
+  "log_every": 25,
+  "val_cache": [
+    "scorer/cache/val_v2ft_def3s9000_f2",
+    "scorer/cache/val_displace_v2ft_def3s9000_f2",
+    "scorer/cache/val_mask_v2ft_def3s9000_f2",
+    "scorer/cache/val_real_multilum_v2ft_def3s9000_f2",
+    "scorer/cache/val_real_holicity_v2ft_def3s9000_f2"
+  ],
+  "val_every": 500,
+  "val_max": 768,
+  "recipe_weights": null,
+  "without": null,
+  "head": {
+    "widths": [
+      16,
+      32,
+      48,
+      64,
+      128
+    ],
+    "attn_layers": 2,
+    "attn_heads": 4,
+    "mlp_ratio": 2,
+    "arm": "AB",
+    "cut": 0.5,
+    "kind": "unet_plain"
+  }
+}

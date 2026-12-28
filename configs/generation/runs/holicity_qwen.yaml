@@ -1,0 +1,32 @@
+run_id: holicity_test
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: manifest
+  manifest_rel: holicity_test/inputs.jsonl
+  use_field: input
+
+presets_dir: configs/generation/prompts
+
+providers:
+  - id: qwen_image_edit_2509
+    request_timeout_s: 1800
+    default_params:
+      offload: model
+      num_inference_steps: 28
+      true_cfg_scale: 4.0
+      seed: 0
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 1
+  per_call_timeout_s: 1800
+
+retry:
+  max_attempts: 1
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 0

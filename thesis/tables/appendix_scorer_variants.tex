@@ -1,0 +1,20 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}rlr>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+ & Deciding & & Seed & \\
+Variant & number & 95\,\% interval & range & Reading of the rule \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Direction, network: U-Net with attention at its coarsest level}} \\
+(a) Input to output & 0.9158 & [0.8939, 0.9364] & 0.0063 & Taken; beats (b) [$+$0.0162,~$+$0.0447]; tie with (c) [$-$0.0117,~$+$0.0183]: the interval of the difference includes 0; beats (d) [$+$0.0012,~$+$0.0270] \\
+(b) Output to input & 0.8863 & [0.8600, 0.9104] & 0.0008 &  \\
+(c) Both directions, larger area & 0.9138 & [0.8879, 0.9383] & 0.0119 & Beats (b) [$+$0.0170,~$+$0.0379]; tie with (d) [$+$0.0037,~$+$0.0198]: the difference $+$0.0115 is inside the seed range 0.0119 \\
+(d) Both directions, exchange at the coarsest level & 0.9023 & [0.8761, 0.9271] & 0.0050 & Beats (b) [$+$0.0063,~$+$0.0257] \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Network, direction: input to output}} \\
+U-Net with attention at its coarsest level & \multicolumn{3}{l}{the three scorers of (a)} & Beats (f) [$+$0.0188,~$+$0.0445] \\
+(e) U-Net without attention & 0.9268 & [0.9053, 0.9450] & 0.0101 & Taken; beats (a) [$+$0.0023,~$+$0.0203]; beats (f) [$+$0.0303,~$+$0.0537] \\
+(f) Encoder with attention at three levels & 0.8849 & [0.8596, 0.9091] & 0.0061 &  \\
+\midrule
+Median displacement $D$ (reference, no scorer) & 0.5514 &  &  &  \\
+\bottomrule
+\end{tabular}

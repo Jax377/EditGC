@@ -1,0 +1,43 @@
+run_id: smoke_omnigen2
+seed: 0
+output_subdir: generated
+manifest_path: manifest.jsonl
+
+input:
+  kind: folder
+  root_rel: raw/seed_inputs
+  source_id: user_seed_inputs
+  source_version: v1
+  license: user-supplied
+  glob: "*.png"
+  limit: 2
+
+presets_dir: configs/generation/prompts
+
+preset_filter:
+  names:
+    - pre_hue_rotate_extreme
+
+providers:
+  - id: omnigen2
+    request_timeout_s: 1800
+    default_params:
+      num_inference_steps: 20
+      text_guidance_scale: 5.0
+      image_guidance_scale: 2.0
+      seed: 0
+      max_side: 768
+      offload: model
+      worker_timeout_s: 1800
+
+samples_per_cell: 1
+
+concurrency:
+  workers: 1
+  per_call_timeout_s: 1800
+
+retry:
+  max_attempts: 1
+  base_ms: 1000
+  cap_ms: 5000
+  runner_requeue_attempts: 0

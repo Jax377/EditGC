@@ -1,0 +1,63 @@
+From e807785711459173542ae4f1cb958dd1929165ee Mon Sep 17 00:00:00 2001
+From: Jacob Piazolo <152792381+Jax377@users.noreply.github.com>
+Date: Mon, 17 Aug 2026 07:08:30 +0200
+Subject: [PATCH 1/2] GeoWarp: nomatch_B mask zeroes certainty target +
+ regression for destroyed-content pixels
+
+---
+ romatch/losses/robust_loss.py | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/romatch/losses/robust_loss.py b/romatch/losses/robust_loss.py
+index 80d4300..5517468 100644
+--- a/romatch/losses/robust_loss.py
++++ b/romatch/losses/robust_loss.py
+@@ -132,6 +132,18 @@ class RobustLosses(nn.Module):
+             H=h,
+             W=w,
+         )
++            if "nomatch_B" in batch:
++                # GeoWarp: pixels whose true counterpart in im_B was destroyed
++                # (pasted/inpainted content). Certainty target 0 and excluded from
++                # regression, exactly like non-covisible pixels. Depth-consistency
++                # alone would wrongly call them covisible.
++                nm = F.grid_sample(
++                    batch["nomatch_B"][:, None].float().to(gt_warp.device),
++                    gt_warp[..., :2],
++                    mode="nearest",
++                    align_corners=False,
++                )[:, 0]
++                gt_prob = gt_prob * (1 - nm)
+             x2 = gt_warp.float()
+             prob = gt_prob
+             
+-- 
+2.47.1.windows.1
+
+
+From f399fa5c9d75755615b2a0ef78049168e4714e83 Mon Sep 17 00:00:00 2001
+From: Jacob Piazolo <152792381+Jax377@users.noreply.github.com>
+Date: Mon, 17 Aug 2026 07:13:12 +0200
+Subject: [PATCH 2/2] nomatch_B: cast gt_warp grid to float before grid_sample
+ (upstream casts only later)
+
+---
+ romatch/losses/robust_loss.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/romatch/losses/robust_loss.py b/romatch/losses/robust_loss.py
+index 5517468..5df394b 100644
+--- a/romatch/losses/robust_loss.py
++++ b/romatch/losses/robust_loss.py
+@@ -139,7 +139,7 @@ class RobustLosses(nn.Module):
+                 # alone would wrongly call them covisible.
+                 nm = F.grid_sample(
+                     batch["nomatch_B"][:, None].float().to(gt_warp.device),
+-                    gt_warp[..., :2],
++                    gt_warp[..., :2].float(),
+                     mode="nearest",
+                     align_corners=False,
+                 )[:, 0]
+-- 
+2.47.1.windows.1
+

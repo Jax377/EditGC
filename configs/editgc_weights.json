@@ -1,0 +1,15 @@
+{
+  "matcher": "romav2_201_ft_geowarp_v2_definitive_current_s3_s009000_7742c1f5684e895a_r640",
+  "weights_sha256": "7742c1f5684e895ab912af3782e609fabed3c4a4e6e32af02611870226b7f2f2",
+  "base_sha256": "1557dec0d21b62366465f7ff4d5fdf228cc695d0582e196ad2b80e05230828b7",
+  "files": {
+    "editgc-matcher.pt": {
+      "sha256": "1eadbdc825894cf30c97f7317cd0b18224631afe772c3b3283309caba2a9a595",
+      "bytes": 489304085
+    },
+    "editgc-head.pt": {
+      "sha256": "f561be9115896e42514d5e13c722238308d78035eeaab701a49e17650202dde8",
+      "bytes": 4541490
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Label</title>
+<link rel="stylesheet" href="/static/label.css">
+</head>
+<body>
+<header id="bar">
+  <span id="progress">loading</span>
+  <span class="sep"></span>
+  <span class="modes">
+    <button data-mode="toggle" title="1">Toggle</button>
+    <button data-mode="slider" title="2">Slider</button>
+    <button data-mode="side" title="3">Side by side</button>
+  </span>
+  <span id="which" title="Space flips, F flickers">A</span>
+  <span class="sep"></span>
+  <button id="help-btn" title="?">Keys</button>
+</header>
+
+<main>
+  <section id="stage">
+    <div class="pane" id="pane0"><canvas id="c0"></canvas><span class="tag" id="tag0"></span></div>
+    <div class="pane" id="pane1"><canvas id="c1"></canvas><span class="tag" id="tag1">B</span></div>
+    <p class="done" id="done">All items labelled. You can close this tab.</p>
+  </section>
+
+  <aside id="panel">
+    <p class="hint"><b>A</b> = input (original), <b>B</b> = output (edited). <b>added</b>: in B, not in A. <b>removed</b>: in A, not in B.</p>
+    <h2>Whole picture</h2>
+    <div class="radios" id="whole">
+      <label><input type="radio" name="whole" value="unchanged"> unchanged <kbd>Q</kbd></label>
+      <label><input type="radio" name="whole" value="moved"> moved (shift, zoom, tilt) <kbd>W</kbd></label>
+      <label><input type="radio" name="whole" value="unsure"> unsure <kbd>E</kbd></label>
+    </div>
+
+    <h2>Local changes <small>drag on the image to add a box</small></h2>
+    <ol id="boxes"></ol>
+    <p class="hint" id="box-hint">No boxes. Draw one around anything added, removed, duplicated, moved or reshaped.</p>
+
+    <h2>Also</h2>
+    <label class="check"><input type="checkbox" id="content"> content changed, outlines the same <kbd>C</kbd></label>
+    <label class="check"><input type="checkbox" id="broken"> broken output (unusable) <kbd>B</kbd></label>
+
+    <div id="actions">
+      <button id="prev" title="Left arrow">Back</button>
+      <button id="submit" class="primary" title="Enter">Save and next</button>
+    </div>
+    <p id="status"></p>
+  </aside>
+</main>
+
+<dialog id="help">
+  <h2>Keys</h2>
+  <table>
+    <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>toggle, slider, side by side</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>flip A and B (toggle view)</td></tr>
+    <tr><td><kbd>F</kbd></td><td>flicker on or off</td></tr>
+    <tr><td>wheel, right-drag, <kbd>0</kbd></td><td>zoom, pan, reset view</td></tr>
+    <tr><td>drag</td><td>draw a box; click a box to select it</td></tr>
+    <tr><td><kbd>A</kbd> <kbd>R</kbd> <kbd>D</kbd> <kbd>M</kbd> <kbd>S</kbd></td><td>selected box: added, removed, duplicated, moved, reshaped</td></tr>
+    <tr><td><kbd>U</kbd> / <kbd>X</kbd></td><td>selected box: unsure / delete</td></tr>
+    <tr><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></td><td>whole picture: unchanged, moved, unsure</td></tr>
+    <tr><td><kbd>C</kbd> / <kbd>B</kbd></td><td>content changed / broken</td></tr>
+    <tr><td><kbd>Enter</kbd> / <kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>save and next / back, forward</td></tr>
+  </table>
+  <p>Geometry is where outlines sit in the frame. A same-outline swap or retexture is content: tick "content changed", draw no box. A moved object gets one box around both positions, where it was and where it is; draw two boxes only when the two positions do not overlap. Marking it "removed" where it was and "added" where it is counts the same, and so does an "added" box on a duplicate.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="/static/label.js"></script>
+</body>
+</html>

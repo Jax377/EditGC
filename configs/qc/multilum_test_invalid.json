@@ -1,0 +1,299 @@
+{
+ "run_id": "multilum_test",
+ "kind": "cell_validity_mask",
+ "reviewer": "Jacob Piazolo",
+ "reviewed_on": "2026-07-12, 2026-11-28",
+ "n_invalid": 36,
+ "n_edit_cells": 672,
+ "meaning": "Generations judged INVALID by hand (viewer review; a later re-judgement of replaced images carries its own reviewed_on per entry): the editor returned something that cannot test a geometry metric (unrelated to the input, structureless, or off-task). Excluded from the metric-scoring population; retained and reported as editor failures. NOT a regeneration queue: most of these reproduce verbatim under a fresh seed.",
+ "cells": {
+  "203f6d87897cce3d": {
+   "provider_id": "omnigen2",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom1",
+   "output_sha256": "7e2498c45a32e948c71e3a92cc74c52557002a9e76295f4954e0791a6229057f",
+   "reviewed_on": "2026-07-12"
+  },
+  "d948b3918689ea40": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_layout_move_object_across",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom1",
+   "output_sha256": "1416c05927745df99962f44cd15784f427e9d1cd937bda2f7ad0c36bac9eebe0",
+   "reviewed_on": "2026-07-12"
+  },
+  "e13612c10c70a785": {
+   "provider_id": "qwen_image_edit_2509",
+   "preset_name": "chg_layout_move_object_across",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom1",
+   "output_sha256": "4a5cc85c584530e33370c7705cf3c342a954366c397d47ac22a0f2469e8074ce",
+   "reviewed_on": "2026-07-12"
+  },
+  "cb3fd10e54b6c855": {
+   "provider_id": "vertex_gemini_nano_banana_pro",
+   "preset_name": "chg_layout_move_object_across",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom1",
+   "output_sha256": "fca54be33e2696bf2ba31f436c96c09b0b9d80e9eb3f0804f7b7af054272e786",
+   "reviewed_on": "2026-07-12"
+  },
+  "5f7af0f163ae841d": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_persp_exaggerate",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom1",
+   "output_sha256": "12d948476cf70b7fd7cc95f359ad00cae85fe81284c6bc7e3732e3d18469e820",
+   "reviewed_on": "2026-07-12"
+  },
+  "d134e57d11f0ba1c": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_probe_camera_dolly_left",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom1",
+   "output_sha256": "ce07df9c6e1fb4f6f81e8c027aef643bae38bf4d5c03c83a3fff1bb7b4f5b840",
+   "reviewed_on": "2026-07-12"
+  },
+  "6fcf53970cfb28b2": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_stretch_object",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom1",
+   "output_sha256": "9d2107f081b523b2868af93a4d45465bc8b5043c6ca17eccc095933801551b24",
+   "reviewed_on": "2026-07-12"
+  },
+  "5e826538477456a9": {
+   "provider_id": "omnigen2",
+   "preset_name": "pre_material_plastic",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom10",
+   "output_sha256": "da3d9df39268600cdeb180b4d8fd0c7e624b003eacb86a05549664c1548bd2c9",
+   "reviewed_on": "2026-07-12"
+  },
+  "3282f750510127fc": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom10",
+   "output_sha256": "ead22e21358094fb3517c956701664670a6c7385439b71fb66fde369b4c549c4",
+   "reviewed_on": "2026-07-12"
+  },
+  "e127c76b424a1622": {
+   "provider_id": "omnigen2",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom10",
+   "output_sha256": "3e5a23fd58fbc792ea34741c0cbd16ed10601013c86ff857c8086c87a9553d32",
+   "reviewed_on": "2026-07-12"
+  },
+  "f490014284b5f007": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_persp_exaggerate",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom10",
+   "output_sha256": "0ba1d7ee107f3240a2a7186ae2bbea0a22198ceeb889981690f3772d3325b3b3",
+   "reviewed_on": "2026-07-12"
+  },
+  "91392fa8d7b7aa61": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_probe_camera_dolly_left",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom10",
+   "output_sha256": "895b972938b836d34ec29093aeb474d43ed0ff7fcb79aeb5df7b0f3170c1ed8d",
+   "reviewed_on": "2026-07-12"
+  },
+  "2edb79efa497820e": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_stretch_object",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom10",
+   "output_sha256": "0920cb9174f9fc32c3d77dae01d989d5fc88bd1806f08bd57343d0cca5ab2f95",
+   "reviewed_on": "2026-07-12"
+  },
+  "c9865ff50cf50bcf": {
+   "provider_id": "omnigen2",
+   "preset_name": "pre_material_plastic",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom6",
+   "output_sha256": "7ab3ad798413e9f5d55804a9b46f389f4687c3719b5e0f460b23b7c170370238",
+   "reviewed_on": "2026-07-12"
+  },
+  "ffcf3e1434661109": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom6",
+   "output_sha256": "292b7154e1a48144d6502d294859a3d58a6cfed95d5d2b0edf1ed1a6fdfef754",
+   "reviewed_on": "2026-07-12"
+  },
+  "f399e88335bb8c32": {
+   "provider_id": "omnigen2",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom6",
+   "output_sha256": "cacb81813fc0fe98ea464a299a2d9862af1fcd81996548819f90a214d30c9d35",
+   "reviewed_on": "2026-07-12"
+  },
+  "7c3099099514a61c": {
+   "provider_id": "omnigen2",
+   "preset_name": "chg_persp_exaggerate",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom6",
+   "output_sha256": "c2e052f04f5a9f691b8ee581f5adffefe544ba725fe6db84ad30aea51eb88949",
+   "reviewed_on": "2026-07-12"
+  },
+  "b7854c429145dc8e": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_persp_flatten",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom6",
+   "output_sha256": "284bfe84b21e612e40f4f49904a6a6eed162e43f057c90933cdbd68da3cc4e7b",
+   "reviewed_on": "2026-07-12"
+  },
+  "e1a41e32c4808f37": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_probe_camera_dolly_left",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom6",
+   "output_sha256": "c0159a6da7d57cf215b7bca0f39ef294d013cf4b5b608b94c8edcbf1d6aa0547",
+   "reviewed_on": "2026-07-12"
+  },
+  "328fb3b2a0ea86e4": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom8",
+   "output_sha256": "635e7d6e7ad4d90390579c4c08efd0dc862ab67380ab8038edd30633068110c7",
+   "reviewed_on": "2026-07-12"
+  },
+  "70b682e272b1b11d": {
+   "provider_id": "omnigen2",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_copyroom8",
+   "output_sha256": "01550264789904ee59cfa02195366ef20fbb4e0d8a151a7f8c7ae6b0913f1792",
+   "reviewed_on": "2026-07-12"
+  },
+  "68b793b3148cfd54": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_persp_exaggerate",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom8",
+   "output_sha256": "50214b8400e6fe9faea832388bbcd2ca7198f52293bde3aaa6b61535facbc52f",
+   "reviewed_on": "2026-07-12"
+  },
+  "2f5da7a430c6cafc": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_persp_flatten",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom8",
+   "output_sha256": "2688d9a01649de8a85200fdd7d31300dba75f080ba4091b7ee00affaef89d207",
+   "reviewed_on": "2026-07-12"
+  },
+  "c34114228794ca8d": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_probe_camera_dolly_left",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom8",
+   "output_sha256": "7d45e64d45388b0cab1784527f574a0992ce688d980e3885ec9c81e26a3174b9",
+   "reviewed_on": "2026-07-12"
+  },
+  "f34ecc6ea5ff3ee4": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_stretch_object",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom8",
+   "output_sha256": "7f77b2867047d3b1034a47a5242fd708a5ad1734f082475b24c96936b270c9cd",
+   "reviewed_on": "2026-07-12"
+  },
+  "9688640c4f49415a": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "pre_relight_low_sun_hard",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_office10",
+   "output_sha256": "5fa70fe5c4c0b341414bf0ad3bfa00ae02ee18dcc69609a6467ff8bf440fe4e4",
+   "reviewed_on": "2026-07-12"
+  },
+  "ed32a73e28a0edac": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_probe_camera_dolly_left",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_office10",
+   "output_sha256": "056e7096c1b2f144456d41a35da7c5e28ad99bae255e018c099e20e63f23e70d",
+   "reviewed_on": "2026-07-12"
+  },
+  "bbe8397f6d3141bb": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_stretch_object",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_office10",
+   "output_sha256": "d8abdc503da7f5f4de84794c5d017f46f9a3ceae86477adcbff7669f7658107b",
+   "reviewed_on": "2026-07-12"
+  },
+  "27d75a36b8a7f090": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_layout_move_object_across",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_office11",
+   "output_sha256": "d362a94fd8c0edd77c13293caa8e4f5ceccef4bf7ec2e741567657fdaade852e",
+   "reviewed_on": "2026-07-12"
+  },
+  "a1a103509a07ba09": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_probe_camera_dolly_left",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_office11",
+   "output_sha256": "312e98fead778bb2fa8eaf5bf7ae487a76b1c3b297c3514f358d082e3d5b9f82",
+   "reviewed_on": "2026-07-12"
+  },
+  "6afde57ba7706730": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_stretch_object",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_office11",
+   "output_sha256": "eb685789cff25889f0efc7b615293872b540198782c0ca9bf7db5ae251d08aa6",
+   "reviewed_on": "2026-07-12"
+  },
+  "9973bc2dc68f8fcf": {
+   "provider_id": "omnigen2",
+   "preset_name": "pre_material_plastic",
+   "preset_category": "preserving",
+   "scene": "multilum/train/14n_office12",
+   "output_sha256": "b00b1fb66184a6b994a8f2407a76fc558f92cbfcef637a9c39e818066f1d8638",
+   "reviewed_on": "2026-07-12"
+  },
+  "bad7006b0ec3573a": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_probe_camera_dolly_left",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_office12",
+   "output_sha256": "b59abd8da5cb8a9cbafd42bb2cc126382d0f310f2b55a0e9b0099f97e7221e6f",
+   "reviewed_on": "2026-07-12"
+  },
+  "57fc6a84ff1e9b4d": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_stretch_object",
+   "preset_category": "changing",
+   "scene": "multilum/train/14n_copyroom6",
+   "output_sha256": "e1d2ece941582ab38cdd5ca0f1730ab133c2d34c8ea5aae33bb34eddc15c652f",
+   "reviewed_on": "2026-07-12"
+  },
+  "cf5e45662f1399e8": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_fog_depth_heavy",
+   "preset_category": "changing",
+   "scene": "train/14n_office11",
+   "output_sha256": "63462950ffa46edce216bb640a0cf9f66b45bdab24b6ba78c1d877868316bb26",
+   "reviewed_on": "2026-11-28"
+  },
+  "db07b94318346624": {
+   "provider_id": "instructpix2pix_sd15",
+   "preset_name": "chg_fog_depth_heavy",
+   "preset_category": "changing",
+   "scene": "train/14n_copyroom10",
+   "output_sha256": "07aa972f854574b4585e8cf76b85e0fe530b49ce609741b4c567b5e961e2c192",
+   "reviewed_on": "2026-11-28"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+\begin{tabular}{@{}lp{0.74\textwidth}@{}}
+\toprule
+Label & Prompt \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Geometry-preserving prompts}} \\
+No-op & Reproduce this image exactly as it is. Do not change any colour, object, position, shape, lighting, or framing. \\
+False colour & Apply an extreme false-colour grade: push all hues to unnatural, saturated colours so the palette looks alien. Preserve every shape, edge, position, and the lighting structure exactly. \\
+Black and white & Convert to a high-contrast black-and-white photograph. Preserve all geometry, edges, and lighting structure exactly. \\
+Relight & Relight the scene with hard, low-angle sunlight from one side, casting strong directional shadows. Do not move, add, or remove any object; keep every shape and position exactly. \\
+Plastic & Re-render every surface as smooth molded plastic: a uniform matte-to-semi-gloss plastic material with a soft sheen, keeping each object's original colour roughly. Keep every object's exact shape, size, position, proportions, edges, and the overall composition. \\
+CAD render & Re-render the scene as a photorealistic architectural CAD render: clean precise surfaces, crisp edges, neutral studio lighting, uniform CAD materials. Keep every object's exact shape, size, position and the overall composition. \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Geometry-changing prompts}} \\
+Wide angle & Re-render the same scene with extreme wide-angle perspective distortion: foreground elements dramatically enlarged and receding lines splaying out hard toward the edges. Keep all scene content. \\
+Telephoto & Re-render the same scene with strong telephoto compression so the scene looks almost flat, near and far elements nearly the same scale. Keep all the same scene content. \\
+Stretch object & Stretch the most prominent foreground object dramatically taller and thinner, roughly doubling its height while keeping its width. Keep its position and everything else in the scene unchanged. \\
+Move object & Move the most prominent foreground object from its current position to the opposite side of the frame, keeping its size and depth. Inpaint the vacated area plausibly. Leave the rest of the scene unchanged. \\
+Step left & Re-photograph the exact same scene from a viewpoint stepped a short distance to the left, with natural parallax. Do not add, remove, or modify any object. \\
+Haze & Add moderate atmospheric haze that grows denser with distance, softening the far background. Every object must stay clearly visible and recognisable with its edges intact. Do not move, add, or remove any object. \\
+\bottomrule
+\end{tabular}
