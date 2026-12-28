@@ -4,8 +4,8 @@ The two full-reference metrics in this module, SSIM and LPIPS, provide
 appearance baselines for the geometry comparison. A change of appearance
 can affect them even if the geometry stays fixed.
 
-License: IQA-PyTorch (pyiqa) is Apache-2.0. Underlying LPIPS weights are
-BSD-style (Zhang et al. 2018); DISTS weights are research-use (Ding et al.).
+The pyiqa 0.1.15.post2 distribution includes CC BY-NC-SA 4.0 and NTU S-Lab
+terms. See docs/metric-terms.md for the separate LPIPS components.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ class _PyiqaFullRef:
     requires: ClassVar[frozenset[str]] = frozenset()  # appearance only, no GT
     supported_devices: ClassVar[frozenset[str] | None] = None  # CPU/MPS/CUDA all fine
     backbone_repo: ClassVar[str] = "https://github.com/chaofengc/IQA-PyTorch"
-    backbone_license: ClassVar[str] = "Apache-2.0"
+    backbone_license: ClassVar[str] = "pyiqa 0.1.15.post2: CC BY-NC-SA 4.0 and NTU S-Lab 1.0"
     name: ClassVar[str] = ""
     pyiqa_name: ClassVar[str] = ""
     # pyiqa.create_metric sets cudnn.deterministic=True (inference_model.py:46-47),

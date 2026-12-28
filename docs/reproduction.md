@@ -62,7 +62,9 @@ in the denominator and counts in neither column.
 2. Train with `configs/recipes/v2_round1_current.json`, overriding `steps` to 9,000.
    The three runs use seeds 3, 4 and 5. The matcher used in EditGC is the seed 3
    moving average. The scorer uses seed 0. See the [weight record](weights.md).
-3. Generate or supply the [image pairs](generation.md). Keep the prompts, input
+3. Generate or supply the [image pairs](generation.md). The [Vertex AI experiment
+   record](vertex-benchmark.md) specifies the source files, exact model identifiers
+   and prompts associated with the retained edits. Keep the prompts, input
    population and [frame alignment](editor_alignment.md) with the scores.
    A fresh call to a hosted model cannot reconstruct an earlier response exactly.
 4. Evaluate the [two readouts](metrics.md) separately from the other metrics.

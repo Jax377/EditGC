@@ -13,8 +13,8 @@ It is an *appearance* baseline, not a geometry metric: a geometry-preserving
 restyle should still score "far" here (lower CLIP-I), in contrast to the
 geometry-consistency metrics. Higher = more semantically similar.
 
-Backbone: OpenCLIP ViT-B/32 (OpenAI weights). License: open_clip is MIT; the
-OpenAI CLIP weights are MIT. Weights download to the HF/torch cache on first use.
+OpenCLIP ViT-B/32 uses the OpenAI variant. The loader can obtain the weights
+from timm or OpenAI. See docs/metric-terms.md for the two sources.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class CLIPImageSimilarity:
     requires: ClassVar[frozenset[str]] = frozenset()  # appearance only, no GT
     supported_devices: ClassVar[frozenset[str] | None] = None  # CPU/MPS/CUDA all fine
     backbone_repo: ClassVar[str] = "https://github.com/mlfoundations/open_clip"
-    backbone_license: ClassVar[str] = "MIT (open_clip + OpenAI CLIP weights)"
+    backbone_license: ClassVar[str] = "MIT (OpenCLIP code), Apache-2.0 (timm conversion)"
     model_name: ClassVar[str] = "ViT-B-32"
     pretrained: ClassVar[str] = "openai"
 

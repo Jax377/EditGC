@@ -17,8 +17,8 @@ Verified on disk (and the gotchas this adapter guards):
   - Filenames are a sparse integer index (no EXIF timestamps), so the reference
     is chosen by edge energy (a clear, in-focus frame), not by time.
 
-License: source unconfirmed, treated as Unknown/restricted (see DATA_LICENSES.md);
-publication code must block redistribution until confirmed.
+The local archive has no confirmed redistribution license. The release includes
+only the adapter and QC metadata. See DATA_LICENSES.md.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ from gconbench.utils.paths import data_root, resolve_in_data
 
 SOURCE_ID = "aligned_images"
 SOURCE_VERSION = "v1"
-LICENSE = "Unknown/restricted (verify)"  # label from DATA_LICENSES.md
+LICENSE = "Unknown/restricted"  # label from DATA_LICENSES.md
 # Folders whose camera drifts (measured): not geometry-preserved, so excluded.
 # NOTE (QC coverage gap): this list was produced by the offline stationarity QC
 # (ECC re-warp + best-shift on a 256px downsample) over the INTEGER-named folders

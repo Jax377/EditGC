@@ -11,9 +11,8 @@ imported via ``gconbench.utils.paths.external_root``. Pretrained ``table5``
 weights are pulled from the HF mirror ``lllyasviel/Annotators``. The pure-Python
 pixel-difference convolutions need no CUDA extension.
 
-License: **research-only / non-commercial** ("commercial use should be contacted
-with authors first"). Wired up per "best model" policy; see SETUP_LOG.md
-(substitute candidate).
+The upstream notice specifies research use and requests contact with the
+authors before commercial use.
 """
 
 from __future__ import annotations
@@ -42,7 +41,7 @@ class PiDiNetEdgeConsistency:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = None  # CPU OK
     backbone_repo: ClassVar[str] = "https://github.com/hellozhuo/pidinet"
-    backbone_license: ClassVar[str] = "Research-only / non-commercial (substitute candidate)"
+    backbone_license: ClassVar[str] = "PiDiNet research use, contact authors before commercial use"
     hf_repo: ClassVar[str] = "lllyasviel/Annotators"
     hf_file: ClassVar[str] = "table5_pidinet.pth"
 

@@ -7,7 +7,7 @@ pair. The real entry point is :meth:`CleanFidSet.compute_over_pairs` (or
 result with an explanatory reason, keeping the Metric protocol honest rather
 than inventing a meaningless single-pair number.
 
-License: MIT (GaParmar/clean-fid). Permissive.
+Clean-FID uses MIT for its code. The Inception model is a separate download.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ class CleanFidSet:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = None
     backbone_repo: ClassVar[str] = "https://github.com/GaParmar/clean-fid"
-    backbone_license: ClassVar[str] = "MIT"
+    backbone_license: ClassVar[str] = "MIT (Clean-FID code), separate Inception model"
 
     def __init__(self, device: str | None = None, mode: str = "clean", batch_size: int = 8) -> None:
         self._device = resolve_device(device)

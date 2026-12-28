@@ -198,9 +198,8 @@ class GeometryScorer:
     extra_csv_columns: ClassVar[tuple[str, ...]] = EXTRA_COLUMNS
     backbone_repo: ClassVar[str] = "https://github.com/Parskatt/RoMaV2"
     backbone_license: ClassVar[str] = (
-        "MIT (romav2 code); DINOv3 License (vendored vit code and the encoder weights "
-        "inside romav2.pt); romav2.pt weights: licence not stated upstream; fine-tune and "
-        "scorer head: thesis"
+        "MIT (RoMa v2 code outside DINOv3), DINOv3 License (encoder), "
+        "separate base weights, EditGC release for non-commercial research"
     )
 
     def __init__(self, device: str | None = None) -> None:

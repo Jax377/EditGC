@@ -8,7 +8,8 @@ predicts the field on ``input`` and ``output`` and reports their discrepancy
 absolute error, both in degrees. Lower = more geometrically consistent.
 
 Backbone: ``perspective2d`` (PersNet, CVPR 2023). Detectron2-free for inference.
-License: MIT (jinlinyi/PerspectiveFields). Permissive.
+Adobe Research License Terms apply to the separately obtained Perspective Fields
+materials. They permit noncommercial research and prohibit redistribution.
 """
 
 from __future__ import annotations
@@ -62,7 +63,9 @@ class PerspectiveFieldAPFD:
     requires: ClassVar[frozenset[str]] = frozenset()  # predicts on both images, no GT
     supported_devices: ClassVar[frozenset[str] | None] = None  # CPU works (slow)
     backbone_repo: ClassVar[str] = "https://github.com/jinlinyi/PerspectiveFields"
-    backbone_license: ClassVar[str] = "MIT"
+    backbone_license: ClassVar[str] = (
+        "Adobe Research License Terms (noncommercial, no redistribution)"
+    )
 
     def __init__(self, device: str | None = None, version: str = "PersNet-360Cities") -> None:
         self._device = resolve_device(device)

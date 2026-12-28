@@ -63,7 +63,7 @@ class MLLMGeometryJudge:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = None
     backbone_repo: ClassVar[str] = "Qwen3-VL (transformers) or Gemini (Vertex/google-genai)"
-    backbone_license: ClassVar[str] = "Qwen3-VL Apache-2.0; Gemini proprietary (research use)"
+    backbone_license: ClassVar[str] = "Qwen3-VL Apache-2.0, Gemini subject to Vertex AI terms"
     default_qwen_model: ClassVar[str] = "Qwen/Qwen3-VL-8B-Instruct"
     default_gemini_model: ClassVar[str] = "gemini-3.1-flash-lite-preview"
 

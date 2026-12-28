@@ -65,7 +65,9 @@ and environment variables, see [Setup](docs/setup.md) and the [software versions
 
 Use [CITATION.cff](CITATION.cff) to cite this code. The original software is available
 under the [MIT license](LICENSE). The [data and model notes](DATA_LICENSES.md) cover
-third-party components, including RoMa and Meta's DINOv3. Source images, editor outputs,
+third-party components, including RoMa and Meta's DINOv3. See also the
+[editor terms](docs/editor-terms.md), [Vertex AI experiment record](docs/vertex-benchmark.md)
+and [comparison model terms](docs/metric-terms.md). Source images, editor outputs,
 individual study responses and hand-audit labels are excluded.
 
 ## Use of generative AI

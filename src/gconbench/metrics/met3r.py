@@ -12,7 +12,8 @@ MASt3R and the PyTorch3D renderer require CUDA. See SETUP_LOG.md for the
 Windows build. On other devices the metric skips the pair. If a backbone
 fails, the runner records an error and retries the pair.
 
-License: MIT (mohammadasim98/met3r).
+MEt3R itself uses MIT. MASt3R has separate checkpoint and training data
+conditions, detailed in docs/metric-terms.md.
 """
 
 from __future__ import annotations
@@ -41,7 +42,9 @@ class MEt3RConsistency:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = frozenset({"cuda"})
     backbone_repo: ClassVar[str] = "https://github.com/mohammadasim98/met3r"
-    backbone_license: ClassVar[str] = "MIT"
+    backbone_license: ClassVar[str] = (
+        "MIT (MEt3R), CC BY-NC-SA 4.0 and checkpoint conditions (MASt3R)"
+    )
     # MASt3R turns matmul TF32 on at import (dust3r/croco/models/croco.py:13), so
     # upstream MEt3R always runs with it on; Audit C's parity was measured there.
     # Declared so the eval harness applies it on every call (Audit D 5e/5g).

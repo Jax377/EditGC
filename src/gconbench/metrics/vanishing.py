@@ -251,7 +251,7 @@ class NeurVPSVanishingPointConsistency:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = frozenset({"cuda"})
     backbone_repo: ClassVar[str] = "https://github.com/zhou13/neurvps"
-    backbone_license: ClassVar[str] = "MIT"
+    backbone_license: ClassVar[str] = "MIT (NeurVPS code), separate ScanNet and SU3 weights"
     source_variant: ClassVar[dict[str, str]] = _SOURCE_VARIANT
     default_variant: ClassVar[str] = _DEFAULT_VARIANT
 

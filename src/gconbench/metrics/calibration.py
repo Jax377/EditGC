@@ -6,7 +6,7 @@ camera unchanged. This metric runs GeoCalib on ``input`` and ``output`` and
 reports the drift in (vFoV, roll, pitch), averaged in degrees. Lower = more
 consistent camera geometry.
 
-Backbone: ``geocalib`` (CVG/ETH). License: Apache-2.0. Permissive.
+Backbone: ``geocalib`` (CVG/ETH). The code is Apache-2.0 and the weights are CC BY 4.0.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ class GeoCalibCameraDrift:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = None  # runs on CPU
     backbone_repo: ClassVar[str] = "https://github.com/cvg/GeoCalib"
-    backbone_license: ClassVar[str] = "Apache-2.0"
+    backbone_license: ClassVar[str] = "Apache-2.0 (code), CC BY 4.0 (weights)"
 
     def __init__(
         self,

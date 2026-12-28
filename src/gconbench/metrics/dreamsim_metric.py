@@ -4,9 +4,8 @@ DreamSim is a learned perceptual metric tuned to mid-level similarity (layout,
 pose, semantic content) rather than low-level pixels, which makes it a useful
 appearance/structure baseline alongside LPIPS. Lower = more similar.
 
-License: MIT per the upstream repo (ssundaram21/dreamsim); the packaged dist
-records no license field, so verify before redistribution. The ensemble weights
-are derivative of DINO (Apache-2.0), CLIP (MIT), and OpenCLIP (MIT).
+The MIT code loads an ensemble with DINO, CLIP and OpenCLIP components.
+See docs/metric-terms.md for the separate weights.
 """
 
 from __future__ import annotations
@@ -33,7 +32,7 @@ class DreamSimMetric:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = None
     backbone_repo: ClassVar[str] = "https://github.com/ssundaram21/dreamsim"
-    backbone_license: ClassVar[str] = "MIT (verify upstream)"
+    backbone_license: ClassVar[str] = "MIT (code), separate ensemble weights"
 
     def __init__(
         self,

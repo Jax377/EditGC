@@ -54,7 +54,7 @@ def test_aligned_emits_positive_controls_and_skips_excluded(aligned_root):
     for p in pairs:
         assert p.source_id == "aligned_images"
         assert p.pair_kind == "real_real"
-        assert p.license == "Unknown/restricted (verify)"
+        assert p.license == "Unknown/restricted"
         assert p.geometry.camera is None and p.geometry.depth_gt is None
         assert p.provenance["role"] == "positive_control"
         assert p.input.path.endswith("2.jpg")  # the sharp checkerboard frame

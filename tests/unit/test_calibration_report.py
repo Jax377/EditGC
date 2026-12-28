@@ -104,7 +104,7 @@ def _positive_control_pair(pid: str) -> CanonicalPair:
         input=_ref(),
         output=_ref(),
         geometry=Geometry(),
-        license="Research, non-commercial (verify)",
+        license="CC-BY",
         provenance={"role": "positive_control", "control_polarity": "positive", "scene": "s"},
     )
 

@@ -15,8 +15,8 @@ Install note: loaded via ``torch.hub`` from ``yvanyin/metric3d``. The repo's
 ``hubconf``/``mono`` package imports ``mmengine`` and ``mmcv.utils``; only the
 pure-Python ``mmcv-lite`` is needed (no compiled ``mmcv.ops``). See SETUP_LOG.md.
 
-License: Metric3D code is BSD-2-Clause (verify); ViT backbone derives from
-DINOv2. Not tagged substitute (permissive), but verify before redistribution.
+Metric3D code uses BSD-2-Clause. The maintainers ask to be contacted for
+commercial use. The checkpoint is a separate download.
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ class _Metric3DBase:
     requires: ClassVar[frozenset[str]] = frozenset()
     supported_devices: ClassVar[frozenset[str] | None] = frozenset({"cuda"})
     backbone_repo: ClassVar[str] = "https://github.com/YvanYin/Metric3D"
-    backbone_license: ClassVar[str] = "BSD-2-Clause (verify); DINOv2-derived weights"
+    backbone_license: ClassVar[str] = "BSD-2-Clause (code), contact authors for commercial use"
     variant_default: ClassVar[str] = "metric3d_vit_large"
     # Upstream canonical input box for the ViT variants (hubconf demo L157):
     # every image is keep-ratio resized to fit inside it and mean-padded to
